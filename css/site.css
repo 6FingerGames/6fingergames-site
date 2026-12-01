@@ -110,6 +110,7 @@ a.card:hover{background:var(--card-hi);border-color:#3a3a43;transform:translateY
 .gtitle h1 .sub{display:block;margin-top:4px;font-size:16px;font-weight:700;letter-spacing:.01em;color:var(--green)}
 .section-head h2 a:hover{color:var(--accent)}
 .gtext .about-p{color:#d4d4da;margin:0 0 24px;font-size:16px}
+.gtext .madeby{color:#8e8e98;font-size:11px;line-height:1.5;margin-top:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}   /* authorship record: quiet */
 .faq{margin:4px 0 26px}
 .faq dt{font-weight:800;margin:14px 0 4px}
 .faq dd{margin:0;color:#c9c9d1}
