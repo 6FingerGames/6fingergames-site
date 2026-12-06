@@ -138,6 +138,7 @@
     else { btn.className = 'regbtn'; btn.textContent = 'Register'; }
   }
   btn.addEventListener('click', function(){ load() ? showCard() : showForm(); });
+  if(location.hash === '#register') setTimeout(function(){ load() ? showCard() : showForm(); }, 0);   // a game sent the player here to register (MINE COLLAPSE's HS reward, 2026-12-06)
 
   function opts(list, sel){ return list.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+esc(o[1])+'</option>'; }).join(''); }
 
