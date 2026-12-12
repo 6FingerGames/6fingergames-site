@@ -300,3 +300,9 @@ body.touch #goldBox { top: calc(env(safe-area-inset-top) + 6px); bottom: auto; }
 @media (orientation: portrait) { body.touch #goldBox { top: calc(env(safe-area-inset-top) + 140px); } body.touch #bars { top: calc(env(safe-area-inset-top) + 140px); bottom: auto; } }
 @media (orientation: portrait) { #hudTop { left: calc(env(safe-area-inset-left) + 8px); transform: none; width: min(240px, calc(100vw - 140px)); } }   /* (portrait: the distance frame left of pause/sound, not under them) */
 #btnResume { padding: 0 12%; }   /* (Resume centred in line with Settings / Menu under it: the user) */
+
+/* loading screen (2026-12-12): covers everything until every picture and sound is loaded */
+#boot { position: fixed; inset: 0; z-index: 99999; background: #140d09; display: flex; align-items: center; justify-content: center; transition: opacity .4s; }
+#boot.gone { opacity: 0; pointer-events: none; }
+#boot .bbar { width: min(60vw, 420px); height: 8px; border-radius: 8px; background: rgba(255,217,160,.12); overflow: hidden; }
+#boot .bbar i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #c8641e, #ffb020); transition: width .2s; }

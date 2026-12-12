@@ -117,21 +117,33 @@ const Snd = (() => {
   let loading = false, okN = 0, badN = 0;
   const has = (n) => !!(bufs[n] && bufs[n].length);
   function decodeBuf(ab) { return new Promise((res, rej) => { const p = ac.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); }); }
-  function load() {
-    if (loading || !ac || !window.fetch) return; loading = true;
+  // (the user 2026-12-12: everything is loaded before the game starts) the files are fetched while the loading screen shows,
+  // before any tap (no sound may be decoded yet then); load() decodes them from here instead of fetching them again
+  const pre = {};
+  function jobList() {
     const names = Object.keys(LIST).filter((n) => !LIST[n].stream);
     const rank = (n) => { const i = PRI.indexOf(n); return i < 0 ? 99 : i; };
     names.sort((a, b) => rank(a) - rank(b));
     const jobs = [];
     for (const n of names) { const k = MOBILE && !LIST[n].loop ? Math.min(2, LIST[n].n) : LIST[n].n; for (let i = 1; i <= k; i++) jobs.push([n, i]); }
+    return jobs;
+  }
+  function prefetch() {
+    if (!window.fetch) return [];
+    return jobList().map(([n, i]) => { const u = BASE + n + '_' + i + '.ogg'; return pre[u] = fetch(u).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null); });
+  }
+  function load() {
+    if (loading || !ac || !window.fetch) return; loading = true;
+    const jobs = jobList();
     let next = 0;
     const worker = async () => {
       while (next < jobs.length) {
         if (badN >= 3 && okN === 0) return;          // this browser cannot decode them: stay with the synthesised sounds
         const [n, i] = jobs[next++];
         try {
-          const r = await fetch(BASE + n + '_' + i + '.ogg'); if (!r.ok) { badN++; continue; }
-          const b = await decodeBuf(await r.arrayBuffer());
+          const u = BASE + n + '_' + i + '.ogg'; let ab = pre[u] ? await pre[u] : null; delete pre[u];
+          if (!ab) { const r = await fetch(u); if (!r.ok) { badN++; continue; } ab = await r.arrayBuffer(); }
+          const b = await decodeBuf(ab);
           (bufs[n] = bufs[n] || []).push(b); okN++;
           if (LIST[n].loop) startLoop(n);
           if (n === 'boulder_roll') startLoopAs('col_roll', 'boulder_roll', 0.8, BEHIND_PAN);   // also rolling inside the collapse, slower and deeper
@@ -265,7 +277,7 @@ const Snd = (() => {
   }
 
   return {
-    init, apply, has,
+    init, apply, has, prefetch,
     get muted() { return muted; }, set muted(v) { muted = v; ls.set('muted', v ? '1' : '0'); apply(); },
     get vol() { return vol; }, set vol(v) { vol = v; ls.set('vol', String(v)); apply(); },
     get musVol() { return musVol; }, set musVol(v) { musVol = v; ls.set('musVol', String(v)); apply(); },

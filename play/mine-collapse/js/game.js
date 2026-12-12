@@ -565,6 +565,21 @@ const IMG = {};
   const i = new Image(); i.src = 'img/' + f; IMG[f.replace(/\.\w+$/, '')] = i;
 });
 function im(k) { const i = IMG[k]; return i && i.complete && i.naturalWidth ? i : null; }
+// (the user 2026-12-12: "some sprites came in late") the loading screen: the menu shows only once every picture, the font and
+// every sound file are here (a file that fails counts as done, so one bad file cannot hold the game back)
+(() => {
+  const el = document.getElementById('boot'); if (!el) return;
+  const wait = (i) => (i.complete && i.naturalWidth ? Promise.resolve() : new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }));
+  const css = [];   // the pictures the style sheet uses (HUD icons, buttons): asked for now, not when first shown
+  try { for (const sh of document.styleSheets) for (const r of sh.cssRules) for (const m of r.cssText.matchAll(/url\("?([^")]+)"?\)/g)) { const i = new Image(); i.src = new URL(m[1], sh.href || location.href).href; css.push(i); } } catch (e) {}
+  const jobs = [...Object.values(IMG), ...document.querySelectorAll('img'), ...css].map(wait);
+  if (document.fonts && document.fonts.load) jobs.push(document.fonts.load('700 20px "Russo One"').catch(() => {}));
+  jobs.push(...Snd.prefetch());
+  const bar = el.querySelector('i'); let n = 0;
+  jobs.forEach((p) => p.then(() => { n++; bar.style.width = (n / jobs.length * 100).toFixed(1) + '%'; }));
+  Promise.all(jobs).then(() => { el.classList.add('gone'); setTimeout(() => el.remove(), 450); });
+})();
+const booting = () => !!document.getElementById('boot');
 // warm-up (the performance test, 2026-12-06): the first time a big picture is drawn the browser decodes it and sends it to the graphics
 // card, and the pieces made once (bubbles, shards, the collapse's heap...) are made then: the ice hall's first frame took 170 ms, the
 // first crystal to burst 60. So while the main menu shows, one of them is done each frame (out of sight: drawn so only its corner
@@ -7146,6 +7161,7 @@ function bestScore() { return store.get('best', 0); }
 function refreshMenuStats() { $('menuBest').textContent = bestScore(); $('menuDist').textContent = store.get('bestDist', 0); }
 
 function startGame() {
+  if (booting()) return;   // still loading
   Snd.init(); Snd.ui();
   newGame(false); st = 'play'; FGLB.begin(); if (typeof MineReward !== 'undefined') MineReward.begin(); lb = { res: null, done: false, next: null };
   if (G.testStart) toast('TEST: ' + G.testStart + (TEST_D ? '  d=' + TEST_D : ''));
