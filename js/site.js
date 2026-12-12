@@ -118,6 +118,9 @@
   }
   /* Ad counters: written by the games (FGAds core) into localStorage 'fg_ads' = {watched, skipped}. Display only for now;
      coins for watched ads must be credited by a server-validated wallet later (see FG_AD_EVENT in fgads-core.js). */
+  /* Hidden while the AdSense review runs (2026-12-12): a "watched ads" counter could read as rewarding ad views.
+     The games keep counting; set true to show it again once Google approves the site. */
+  var SHOW_AD_STATS = false;
   function FG_AD_STATS(){ var d = {}; try{ d = JSON.parse(localStorage.getItem('fg_ads') || '{}'); }catch(e){} return { watched: parseInt(d.watched, 10) || 0, skipped: parseInt(d.skipped, 10) || 0 }; }
   function FG_HS_BALANCE(){ return window.FGHS ? window.FGHS.cached() : 0; }
 
@@ -205,7 +208,7 @@
       rows.map(function(r){ return '<div class="idrow" data-k="'+r[0]+'"><span class="k">'+r[1]+'</span><span class="v">'+r[2]+'</span>' + (r[3] ? '<button type="button" class="ed">edit</button>' : (r[0]==='country' ? '<span class="ed off" title="Country cannot be changed">edit</span>' : '')) + '</div>'; }).join('') +
       '</div></div>' +
       '<div class="earned"><span class="lbl">Earned</span><span class="hscoin">HS</span><span class="amt">' + FG_HS_BALANCE() + '</span></div>' +
-      '<div class="adstats"><span class="adok"><b>' + FG_AD_STATS().watched + '</b> ads watched</span><span class="adno"><b>' + FG_AD_STATS().skipped + '</b> ads skipped</span></div>' +
+      (SHOW_AD_STATS ? '<div class="adstats"><span class="adok"><b>' + FG_AD_STATS().watched + '</b> ads watched</span><span class="adno"><b>' + FG_AD_STATS().skipped + '</b> ads skipped</span></div>' : '') +
       '<div class="idactions"><button type="button" class="mlink" id="lo">Log out</button><button type="button" class="mlink" id="ok">Close</button></div>');
     document.getElementById('ok').onclick = close;
     var avf = document.getElementById('avf'), avm = document.getElementById('avm');

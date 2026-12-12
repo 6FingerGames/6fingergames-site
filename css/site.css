@@ -285,6 +285,12 @@ a.card:hover{background:var(--card-hi);border-color:#3a3a43;transform:translateY
 .doc .letter .letter-key{color:var(--text);font-size:19px;font-weight:600;line-height:1.6;margin:20px 0}
 .doc h2[id]{scroll-margin-top:calc(var(--top) + 16px)}
 @media (max-width:640px){.doc .letter p{font-size:16px}.doc .letter .letter-key{font-size:17px}}
+/* SYMBO page: "In development" tag and the development log */
+.doc .devtag{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:6px;background:var(--card-hi);border:1px solid var(--line);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.doc .devlog{margin:8px 0 26px;border-left:2px solid var(--line);padding-left:18px}
+.doc .devlog .entry{margin:0 0 18px}
+.doc .devlog h3{margin:0 0 6px;font-size:17px}
+.doc .devlog time{color:var(--accent)}
 .doc ul.feat{margin:6px 0 20px;padding:0;list-style:none}
 .doc ul.feat li{position:relative;padding:8px 0 8px 26px;border-bottom:1px solid var(--line);color:#d4d4da}
 .doc ul.feat li:before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
