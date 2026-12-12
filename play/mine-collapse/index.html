@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!--seo-->
+<title>Play MINE COLLAPSE Free Online — Free Browser Game | 6 finger games</title>
+<meta name="description" content="A miner, a lamp and a tunnel falling in at his heels. Leap lava, ride a cart round a loop, swim a flooded shaft. Plays on phone or PC.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://6fingergames.com/play/mine-collapse/">
+<link rel="icon" type="image/png" href="/img/games/mine-collapse/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play MINE COLLAPSE Free Online — Free Browser Game | 6 finger games">
+<meta property="og:description" content="A miner, a lamp and a tunnel falling in at his heels. Leap lava, ride a cart round a loop, swim a flooded shaft. Plays on phone or PC.">
+<meta property="og:url" content="https://6fingergames.com/play/mine-collapse/">
+<meta property="og:image" content="https://6fingergames.com/img/games/mine-collapse/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"MINE COLLAPSE","url":"https://6fingergames.com/play/mine-collapse/","description":"A miner, a lamp and a tunnel falling in at his heels. Leap lava, ride a cart round a loop, swim a flooded shaft. Plays on phone or PC.","image":"https://6fingergames.com/img/games/mine-collapse/hero.jpg","genre":"Chase runner","gamePlatform":"Web browser (PC, Mac, phone, tablet)","applicationCategory":"Game","inLanguage":["12","Georgian and English among them"],"playMode":"SinglePlayer","author":[{"@type":"Person","name":"Davit T."},{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]}],"publisher":{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]},"keywords":"mine collapse, chase runner, cave-in game, miner game, endless runner","screenshot":[],"dateCreated":"2026-11-14","copyrightYear":2026,"copyrightHolder":{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]},"operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://6fingergames.com/play/mine-collapse/"}}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2d7886af03684773bc5f4dea5da95359"}'></script>
+<!--/seo-->
+<meta name="theme-color" content="#140d09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="img/menu_logo.png">
+<link rel="preload" as="image" href="img/menu_start.png">
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+
+  <div id="hud" class="hidden">
+    <!-- top middle: the distance and the way to the record; bottom left: the gold (2026-12-09, the user: one number in the middle was unclear) -->
+    <div id="hudTop" class="uiArt"><div class="slot" id="distBig" style="--l:13.4%;--t:16%;--w:62.5%;--h:47%"><span id="distV">0</span></div><div class="slot" id="recBar" style="--l:34.3%;--t:70.5%;--w:36%;--h:19%"><i id="recFill"></i><span id="recTxt"></span></div></div>
+    <div id="goldBox">
+      <div id="bank" class="uiArt"><div class="slot" style="--l:38%;--t:16%;--w:59%;--h:68%"><span id="bankTxt">0</span></div></div>
+      <div id="bag" class="uiArt"><div class="slot" style="--l:28.5%;--t:14%;--w:67.5%;--h:72%"><div id="bagBar"><i id="bagFill"></i></div><div id="bagTxt">0</div></div></div>
+    </div>
+    <div id="bars"><div class="row uiArt" id="airRow"><div class="slot bar" id="air" style="--l:22.4%;--t:23%;--w:73.7%;--h:46%"><i id="airFill"></i></div></div><div class="row uiArt" id="stamRow"><div class="slot bar" id="stam" style="--l:23.2%;--t:20%;--w:71.8%;--h:48%"><i id="stamFill"></i></div></div><div class="row uiArt" id="pickRow"><div class="slot" style="--l:43%;--t:28%;--w:53%;--h:62%"><span id="pickN">2</span></div></div></div>
+    <div id="hint" class="hidden"><span data-t="hintTap" class="touchOnly">TAP = JUMP</span><span data-t="hintHold" class="touchOnly">HOLD = DASH</span><span data-t="hintTapPC" class="deskOnly">RIGHT CLICK / SPACE = JUMP (HOLD = DASH)</span><span data-t="hintPick" class="deskOnly">LEFT CLICK / F = THROW PICKAXE</span></div>
+    <div id="touchUI">
+      <button class="tbtn" id="tDash" aria-label="Dash"></button>
+      <button class="tbtn" id="tSlow" aria-label="Slow"><svg viewBox="0 0 24 24"><path d="M9 6l7 6-7 6"/></svg><span data-t="slowBtn">SLOW</span></button>
+      <button class="tbtn big" id="tJump" aria-label="Jump"></button>
+      <button class="tbtn mid" id="tPick" aria-label="Pickaxe"><i id="tPickN">2</i></button>
+    </div>
+  </div>
+
+  <div id="topBtns">
+    <a class="round" id="btnHome" href="/online/" aria-label="More games" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>
+    </a>
+    <button class="round hidden" id="btnPause" aria-label="Pause"></button>
+    <button class="round" id="btnSnd" aria-label="Sound"></button>
+  </div>
+
+  <div id="toast"></div>
+
+  <section id="menu" class="screen">
+    <!-- the user's main menu (Art/Main Collapse menu, laid out as in its 'Fro visual ident.png') -->
+    <div class="mmenu">
+      <img class="mglow" src="img/menu_glow.png" alt="" draggable="false">
+      <div class="mlogo">
+        <img class="mbeam" src="img/menu_beam.png" alt="" draggable="false">
+        <img class="mlogoimg" src="img/menu_logo.png" alt="MINE COLLAPSE" draggable="false">
+      </div>
+      <button class="mbtn" id="btnStart" aria-label="Start"><img src="img/menu_start.png" alt="" draggable="false"></button>
+      <button class="mbtn" id="btnSettings" aria-label="Settings"><img src="img/menu_settings.png" alt="" draggable="false"></button>
+      <button class="mbtn" id="btnInfo" aria-label="How to play"><img src="img/menu_howto.png" alt="" draggable="false"></button>
+      <button class="mbtn" id="btnAbout" aria-label="About"><img src="img/menu_about.png" alt="" draggable="false"></button>
+      <div class="menuStats"><span><span data-t="best">Best</span> <b id="menuBest">0</b></span><span><span data-t="dist">Distance</span> <b id="menuDist">0</b> m</span></div>
+    </div>
+  </section>
+
+  <section id="pause" class="screen dim hidden">
+    <div class="card">
+      <h2 data-t="paused">Paused</h2>
+      <div class="menu-buttons">
+        <button class="btn pic play" id="btnResume" data-t="resume">Resume</button>
+        <button class="btn pic" id="btnPauseSet" data-t="settings">Settings</button>
+        <button class="btn pic" id="btnPauseMenu" data-t="menu">Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="over" class="screen dim hidden">
+    <div class="card">
+      <h2 id="ovTitle" data-t="gameover">Caved in!</h2>
+      <div class="lbl" data-t="score">Score</div>
+      <div class="bigScore" id="ovScore">0</div>
+      <div class="newbest hidden" id="ovNew" data-t="newbest">New best!</div>
+      <div class="statsRow">
+        <span><span data-t="best">Best</span> <b id="ovBest">0</b></span>
+        <span><span data-t="dist">Distance</span> <b id="ovDist">0</b> m</span>
+        <span><span data-t="gold">Banked</span> <b id="ovGold">0</b></span>
+        <span id="ovLostBox" class="hidden"><span data-t="lost">Lost</span> <b id="ovLost" style="color:#ff6a4a">0</b></span>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn pic play hidden" id="btnContinue"><span data-t="cont">Continue (ad)</span></button>
+        <button class="btn pic" id="btnAgain" data-t="again">Play again</button>
+        <button class="btn pic" id="btnOverMenu" data-t="menu">Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- the leaderboard: the name box (only when the run is really over and worth a place) and the board -->
+  <section id="lbName" class="screen dim hidden">
+    <div class="card">
+      <h2 data-t="lbTitle">Leaderboard</h2>
+      <div class="lbPlace" id="lbPlace"></div>
+      <div class="lbDist"><b id="lbDist">0</b> m</div>
+      <label class="lbl" for="lbInput" data-t="lbAsk">Write your name</label>
+      <input id="lbInput" type="text" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <div id="lbMsg" class="hidden" role="status"></div>
+      <div id="lbSug"></div>
+      <p class="lbNote" data-t="lbNote">Everyone will see this name. Do not write your real name.</p>
+      <div class="menu-buttons">
+        <button class="btn pic" id="btnLbOk">OK</button>
+        <button class="lbSkip" id="btnLbSkip" data-t="lbSkip">Skip</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="lbBoard" class="screen dim hidden">
+    <div class="card">
+      <h2 data-t="lbTitle">Leaderboard</h2>
+      <div class="lbTabs"><button id="lbAllT" data-t="lbAll">All time</button><button id="lbWeekT" data-t="lbWeek">This week</button></div>
+      <div id="lbNews" class="hidden" role="status"></div>
+      <div id="lbList"></div>
+      <div id="lbOwn"></div>
+      <div class="menu-buttons"><button class="btn pic" id="btnLbNext">Continue</button></div>
+    </div>
+  </section>
+
+  <section id="settings" class="screen dim hidden">
+    <div class="card">
+      <h2 data-t="settings">Settings</h2>
+      <div class="lbl" data-t="volume">Volume</div>
+      <input type="range" id="vol" min="0" max="100" value="80">
+      <div class="lbl" data-t="music">Music</div>
+      <input type="range" id="musVol" min="0" max="100" value="80">
+      <div class="lbl" data-t="effects">Effects</div>
+      <input type="range" id="sfxVol" min="0" max="100" value="100">
+      <div class="lbl" data-t="language">Language</div>
+      <div class="langs" id="langs"></div>
+      <button class="btn pic" id="btnSetBack" data-t="back">Back</button>
+    </div>
+  </section>
+
+  <section id="info" class="screen dim hidden">
+    <div class="card">
+      <h2 data-t="howTitle">How to play</h2>
+      <p data-t="how1"></p>
+      <p data-t="how2"></p>
+      <p data-t="how3"></p>
+      <div class="guide guideKa">   <!-- the full guide (GUIDE_KA.md), Georgian only for now (the user, 2026-12-08); other languages show how1-3 -->
+        <p>შენ მაღაროელი ხარ. უკან მაღარო ინგრევა და ნანგრევები მოგდევს. მაღაროელი თავისით მირბის, შენ კი დროზე უნდა ახტე, აჩქარდე, წერაქვი ისროლო და ნგრევას არ დაეწიო. გზაში ოქროს აგროვებ, მაგრამ ჩანთაში მყოფი ოქრო შენი მხოლოდ მაშინ ხდება, როცა <b>ფარანთან ჩააბარებ</b>.</p>
+        <h3>მართვა</h3>
+        <ul>
+          <li><b>ტელეფონზე:</b> შეხება ხტომაა, თითის დაჭერა და დაყოვნება აჩქარებაა. ასევე ღილაკები <b>ხტომა</b>, <b>აჩქარება</b>, <b>წერაქვი</b>.</li>
+          <li><b>კომპიუტერზე:</b> <b>Space</b> ან მაუსის მარჯვენა ღილაკი ხტომაა, <b>Shift</b> აჩქარებაა, <b>F</b> ან მარცხენა ღილაკი წერაქვს ისვრის, <b>Esc</b> პაუზაა.</li>
+        </ul>
+        <h3>ეკრანზე</h3>
+        <ul>
+          <li><b>ზემოთ შუაში:</b> გავლილი მეტრები და ზოლი, რამდენი დაგრჩა რეკორდამდე.</li>
+          <li><b>ქვემოთ მარცხნივ (ტელეფონზე ზემოთ):</b> ზოდთან შენახული ოქროა, შენია. ტომრის ზოლი და +რიცხვი ჩანთაში მყოფი ოქროა, ჯერ არ შეგინახავს.</li>
+          <li><b>ქვემოთ მარჯვნივ:</b> <b>O₂</b> ჰაერია, <b>⚡</b> ენერგია აჩქარებისთვის, ასევე წერაქვების რიცხვი.</li>
+        </ul>
+        <h3>ოქრო</h3>
+        <ul>
+          <li>ოქრო ქულაა, ქულა კი რეკორდი. ზოგი ოქრო ბრჭყვიალა ქვებშია, წერაქვით ამსხვრევ.</li>
+          <li>ოქრო ჩანთაში ვარდება. მძიმე ჩანთით <b>ნელა დარბიხარ</b>, ჩანთას ტევადობაც აქვს.</li>
+          <li><b>ფარანთან გავლისას</b> ოქრო ჩაბარდება და ქულას დაემატება. ჩანთა მსუბუქდება, ენერგიაც გემატება.</li>
+          <li><b>სერია:</b> ფარნებს თუ ზედიზედ ჩააბარებ ისე, რომ არაფერი მოგხვდეს, მამრავლი იზრდება: ×1, ×1.5, ×2... <b>×4-მდე</b>. დარტყმის შემდეგ სერია თავიდან იწყება.</li>
+          <li>დარტყმისას ჩანთიდან ოქროს დაახლოებით <b>მესამედი</b> ცვივა. ორმოში ჩავარდნისასაც ცვივა. ნგრევა თუ დაგეწია, ჩანთის ოქრო <b>სულ იკარგება</b>. ჩაბარებული არასოდეს.</li>
+        </ul>
+        <h3>წერაქვები</h3>
+        <ul>
+          <li>გზაზე აგროვებ, ერთად <b>მაქსიმუმ 5</b>. ყოველი სროლა ერთს ხარჯავს.</li>
+          <li><b>რას ამსხვრევს:</b> ქვებს, ყუთებს, ვაგონებს, სტალაქტიტებს (ჩამოვარდნისასაც), ბრჭყვიალა ქვებს ოქროთი, <b>რკინის კარის ბოქლომს</b>, <b>ისრის ბერკეტს</b> ხიდზე, გაჭედილ ყინულის ლოლოებს.</li>
+          <li>ერთი-ორი ყოველთვის შეინახე კარისთვის, ბერკეტისთვის და მოულოდნელი სტალაქტიტისთვის.</li>
+        </ul>
+        <h3>ჰაერი და ენერგია</h3>
+        <ul>
+          <li><b>ჰაერი</b> ნელ-ნელა გელევა, აჩქარებისას უფრო სწრაფად, წყალქვეშ ძალიან სწრაფად. <b>ჟანგბადის ბალონები</b> აიღე. ჰაერი თუ გაგითავდა, დაიხრჩობი.</li>
+          <li><b>ენერგია</b> აჩქარებისას იხარჯება და ისევ ივსება. ბოლომდე თუ დაიხარჯა, ცოტა ხნით ვეღარ აჩქარდები.</li>
+        </ul>
+        <h3>გზაში</h3>
+        <ul>
+          <li><b>ჩამონგრევა:</b> იატაკი ზურგს უკან გენგრევა. მძიმე ჩანთით აჩქარდი.</li>
+          <li><b>მიწისძვრა:</b> ნგრევა წამიერად აჩქარდება, არ შენელდე.</li>
+          <li><b>დიდი ნახტომი ლავაზე:</b> ხტომას ზუსტად გორის კიდეზე დააჭირე. დაეშვება თავზე გადატრიალებით და სისწრაფეს შეინარჩუნებს.</li>
+          <li><b>ვაგონი:</b> ჩახტი და გაგაქანებს. ხის კარს თავად ამტვრევს. რკინის კართან ვაგონი აჩქარე (Shift / დაჭერა) ან ბოქლომს წერაქვი ესროლე. ლიანდაგი ორმოთი მთავრდება: დროზე გადმოხტი.</li>
+          <li><b>ლოდი:</b> როცა დაგეწევა, გადაახტი.</li>
+          <li><b>ხიდი ლავის კანიონზე:</b> Space / შეხება ვაგონს ახტუნებს, Shift / დაჭერა აჩქარებს. ბერკეტს წერაქვი ესროლე და ზედა ხაზზე დარჩები.</li>
+          <li><b>წყალი:</b> W / Space / შეხება ამოცურვაა, S / დაჭერა ჩაყვინთვა, Shift / ღილაკი აჩქარება უფრო სწრაფი ცურვა. ზედაპირზე ისუნთქე! ჩაძირულ მაღაროში ისუნთქე <b>ჰაერის ჯიბეებში</b>. ზედა გზა უსაფრთხოა, ქვედა ღრმაა: მეტი ოქრო, ნაკლები ჰაერი. ბოლოს ჰაერის ნაკადი წყლიდან ამოგისვრის.</li>
+          <li><b>კრისტალების დარბაზი:</b> კრისტალიდან კრისტალზე ახტები.</li>
+          <li>ორმოებზე <b>საბაგიროებია</b>: ხტომით ჩაეჭიდე და გაასრიალდი. მოგვიანებით გხვდება მატარებელი და დაბრკოლებების გრძელი დერეფანი.</li>
+        </ul>
+        <h3>ყინულის დარბაზი: ბოლო ტური, მართვა იცვლება!</h3>
+        <ul>
+          <li>ზემოდან ლოლოები ცვივა, <b>ერთი მოხვედრაც სიკვდილია</b>. აქ ჰაერი არ გელევა.</li>
+          <li>მაღაროელი ტბაზე <b>ზიგზაგით</b> დარბის, კედლიდან კედლამდე. ლოლოებს ვეღარ გადაახტები, თავს <b>შენელებით და აჩქარებით</b> იცავ.</li>
+          <li><b>კომპიუტერზე:</b> აჩქარება კლავიშია მისი მიმართულებით (<b>D</b>, თუ მარჯვნივ მირბის, <b>A</b>, თუ მარცხნივ) ან Shift. შენელება საპირისპირო კლავიშია, ან <b>S</b> / ქვედა ისარი.</li>
+          <li><b>ტელეფონზე:</b> ღილაკები <b>აჩქარება</b> და <b>შენელება</b> (დაჭერით).</li>
+          <li>წერაქვი გაჭედილ ლოლოს ამსხვრევს. ჩარჭობილი ლოლოებიდან <b>კიბე</b> ეწყობა: ხტომით ადი და ბოლო საფეხურიდან ლიანდაგის ბოლოს ჩაეჭიდე.</li>
+          <li>გამოსვლისას იღებ <b>1 HARD STEEL COIN</b>-ს (HS), 6fingergames.com-ის მონეტას. დააჭირე <b>RECEIVE</b>-ს. თუ რეგისტრირებული არ ხარ, <b>REGISTER</b> დარეგისტრირდები, თამაში ამ დროს პაუზაზეა.</li>
+        </ul>
+        <h3>თამაშის დასრულება</h3>
+        <ul>
+          <li>თამაში მთავრდება, თუ ნგრევა დაგეწია, უფსკრულში ან ლავაში ჩავარდი, ჰაერი გაგითავდა ან ლოლო დაგეცა.</li>
+          <li><b>გაგრძელება (რეკლამა):</b> ყოველთვის შენი ნებაა, ერთ თამაშში 3-ჯერ. გაგრძელებისას უსაფრთხო ადგილიდან, ცოტა ხნით შენელებით იწყებ.</li>
+        </ul>
+        <h3>რჩევები</h3>
+        <ul>
+          <li>ოქრო ხშირად ჩააბარე: სავსე ჩანთა სიკვდილს ნიშნავს.</li>
+          <li>აჩქარება ჰაერსაც ხარჯავს, მხოლოდ საჭიროებისას გამოიყენე.</li>
+          <li>ყინულის დარბაზში შენელება ისეთივე იარაღია, როგორც აჩქარება.</li>
+        </ul>
+      </div>
+      <button class="btn pic" id="btnInfoBack" data-t="back">Back</button>
+    </div>
+  </section>
+
+  <section id="aboutScr" class="screen dim hidden">
+    <div class="card">
+      <h2 data-t="aboutTitle">About</h2>
+      <p class="about" id="about"></p>
+      <button class="btn pic" id="btnAboutBack" data-t="back">Back</button>
+    </div>
+  </section>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/lock.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/lb.js"></script>
+<script src="js/sfx_list.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/reward.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
