@@ -7162,6 +7162,7 @@ function refreshMenuStats() { $('menuBest').textContent = bestScore(); $('menuDi
 
 function startGame() {
   if (booting()) return;   // still loading
+  goFull();
   Snd.init(); Snd.ui();
   newGame(false); st = 'play'; FGLB.begin(); if (typeof MineReward !== 'undefined') MineReward.begin(); lb = { res: null, done: false, next: null };
   if (G.testStart) toast('TEST: ' + G.testStart + (TEST_D ? '  d=' + TEST_D : ''));
@@ -7320,6 +7321,22 @@ window.addEventListener('pointerup', (e) => { if (e.pointerId === stagePid) { st
 window.addEventListener('pointercancel', (e) => { if (e.pointerId === stagePid) { stagePid = -1; pressUp(); } });
 // on-screen buttons (touch devices): JUMP = tap, DASH = hold, PICKAXE = tap; each button tracks its own finger
 if (IS_MOBILE || 'ontouchstart' in window) document.body.classList.add('touch');
+// (the user 2026-12-12, tested on his phone: "the buttons are far too big, the HUD covers the game") on a phone the HUD and the
+// buttons are scaled by the screen's short side: a 360 px tall landscape phone gets about 0.6 of the size, a tablet the full size
+function uiScale() {
+  const k = document.body.classList.contains('touch') ? Math.max(0.6, Math.min(1, Math.min(innerWidth, innerHeight) / 600)) : 1;
+  document.documentElement.style.setProperty('--uiz', k.toFixed(3));
+  document.documentElement.style.setProperty('--uiz2', Math.max(0.85, k).toFixed(3));
+}
+uiScale(); window.addEventListener('resize', uiScale);
+// (the same day: "it does not open full screen, the browser's top bar and address field stay") on a phone the game asks for the
+// whole screen when a run starts (a browser allows it only on a press). iPhone Safari has no full screen for pages: there it stays as is
+function goFull() {
+  if (!document.body.classList.contains('touch') || document.fullscreenElement || document.webkitFullscreenElement) return;
+  const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen;
+  if (!f) return;
+  try { const p = f.call(d, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
 function holdBtn(el, down, up) {
   let pid = -1;
   el.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); pid = e.pointerId; try { el.setPointerCapture(pid); } catch (_) {} el.classList.add('on'); down(); }, { passive: false });
