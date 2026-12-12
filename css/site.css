@@ -105,7 +105,7 @@ a.card:hover{background:var(--card-hi);border-color:#3a3a43;transform:translateY
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;margin:0 0 18px}
 .back:hover{color:var(--text)}
 .gtitle{display:flex;align-items:center;gap:14px;margin:0 0 22px}
-.gtitle img{width:52px;height:52px;border-radius:10px}
+.gtitle img{width:52px;height:52px;border-radius:10px;object-fit:contain}
 .gtitle h1{margin:0;font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .gtitle h1 .sub{display:block;margin-top:4px;font-size:16px;font-weight:700;letter-spacing:.01em;color:var(--green)}
 .section-head h2 a:hover{color:var(--accent)}
