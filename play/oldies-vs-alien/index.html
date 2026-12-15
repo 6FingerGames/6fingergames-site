@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">   <!-- the game has its own languages: no browser translation (it breaks the boards) -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<!--seo-->
+<title>Play OLDIES vs ALIEN Free Online — Free Browser Game | 6 finger games</title>
+<meta name="description" content="Fly a saucer, beam up cows and dodge Grandpa&#39;s shotgun and Grandma&#39;s flying skillets. Drop the oldies in the well to buy time. Free in the browser.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://6fingergames.com/play/oldies-vs-alien/">
+<link rel="icon" type="image/png" href="/img/games/oldies-vs-alien/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play OLDIES vs ALIEN Free Online — Free Browser Game | 6 finger games">
+<meta property="og:description" content="Fly a saucer, beam up cows and dodge Grandpa&#39;s shotgun and Grandma&#39;s flying skillets. Drop the oldies in the well to buy time. Free in the browser.">
+<meta property="og:url" content="https://6fingergames.com/play/oldies-vs-alien/">
+<meta property="og:image" content="https://6fingergames.com/img/games/oldies-vs-alien/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"OLDIES vs ALIEN","url":"https://6fingergames.com/play/oldies-vs-alien/","description":"Fly a saucer, beam up cows and dodge Grandpa's shotgun and Grandma's flying skillets. Drop the oldies in the well to buy time. Free in the browser.","image":"https://6fingergames.com/img/games/oldies-vs-alien/hero.jpg","genre":"Arcade","gamePlatform":"Web browser (PC, Mac, phone, tablet)","applicationCategory":"Game","inLanguage":["10","Georgian and English among them"],"playMode":"SinglePlayer","author":[{"@type":"Person","name":"Davit T."},{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]}],"publisher":{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]},"keywords":"oldies vs alien, ufo game, alien cow abduction game, flying saucer game, farm game, grandpa and grandma game, browser arcade game","screenshot":[],"dateCreated":"2026-12-12","copyrightYear":2026,"copyrightHolder":{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]},"datePublished":"2026-12-15T13:56+04:00","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://6fingergames.com/play/oldies-vs-alien/"}}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2d7886af03684773bc5f4dea5da95359"}'></script>
+<!--/seo-->
+<link rel="preload" href="art/UI/star.webp" as="image">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0f26;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Arial Black","Trebuchet MS",system-ui,sans-serif;color:#fff}
+  canvas{position:absolute;display:block}
+  .pe{pointer-events:auto}
+  button{font:inherit;color:inherit;border:0;padding:0;margin:0;background-color:transparent}
+  /* his UI pictures (art/UI). Pieces of the big sheet are cut by game.js from data-sp="x,y,w,h" */
+  .art{background-repeat:no-repeat;background-size:100% 100%;cursor:pointer;transition:transform .1s;display:block}
+  .art:hover{transform:scale(1.05)} .art:active{transform:scale(.94)}
+  .ol{text-shadow:-2px -2px 0 #4a2309,2px -2px 0 #4a2309,-2px 2px 0 #4a2309,2px 2px 0 #4a2309,0 3px 0 #4a2309,-3px 0 0 #4a2309,3px 0 0 #4a2309}
+
+  #bar{position:fixed;top:10px;right:12px;display:flex;gap:8px;z-index:40;align-items:center}
+  .ico{position:relative;height:clamp(32px,4.4vw,56px);text-decoration:none}
+  .ico.off::after{content:'';position:absolute;left:16%;right:16%;top:43%;height:10%;border-radius:99px;background:#e8392b;
+        box-shadow:0 0 0 2px #fff;transform:rotate(-45deg)}
+
+  #beamBtn{position:fixed;right:4vw;bottom:6vh;width:120px;height:120px;border-radius:50%;z-index:15;display:none;
+        border:4px solid #9dffb0;background:rgba(60,200,110,.28);color:#d9ffe2;font:900 20px "Arial Black",sans-serif;letter-spacing:1px}
+  #beamBtn.on{background:rgba(120,255,160,.6);color:#0b2a14}
+
+  .scr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:30;pointer-events:none}
+  .scr.show{display:flex}
+  .scr.blur{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+  /* a board: his picture, the text sits on its sign / paper / planks (boxes measured on the picture, in %) */
+  .pnl{position:relative;pointer-events:auto;container-type:inline-size;background-repeat:no-repeat;background-size:100% 100%;
+       aspect-ratio:var(--ar);width:min(92vw,calc(88vh * var(--ar)),var(--max))}
+  .box{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .sign{color:#fff;line-height:1;white-space:nowrap}
+  .paper{color:#5b3a1a;justify-content:space-evenly}
+  #title .pnl{--ar:1.1818;--max:640px;background-image:url("art/UI/Board.webp")}
+  #title .sign{left:16.2%;top:28.8%;width:69.4%;height:12.9%;font-size:7.2cqw}
+  #title .paper{left:13.5%;top:43.9%;width:74.1%;height:46.2%}
+  .arcTitle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .arcTitle text{font:900 56px "Arial Black","Arial",sans-serif;stroke-linejoin:round;paint-order:stroke}
+  .arcTitle .fg{fill:#fff;stroke:#4a2309;stroke-width:9px}
+  .arcTitle .sh{fill:#4a2309;stroke:#4a2309;stroke-width:9px}
+  .frame{--ar:1.438;--max:600px}                       /* the sheet's framed board, cut by game.js */
+  .frame .sign{left:17.2%;top:1.9%;width:65.4%;height:19.6%;font-size:5.6cqw}
+  .frame .paper{left:17.2%;top:23.6%;width:66.8%;height:64%}
+  #pause .pnl{--ar:.99;--max:360px;background-image:url("art/UI/Board_02.webp")}
+  #pause .planks{left:11.7%;top:19%;width:76%;height:67%;justify-content:space-evenly}
+  #pause .planks h2{margin:0;font-size:13cqw;color:#ffe9b8}
+
+  .story{margin:0;font:700 2.45cqw/1.22 "Trebuchet MS",system-ui,sans-serif;max-width:94%}
+  .story b,.paper b{color:#b23a12}
+  .keys{margin:0;font:700 1.95cqw/1.2 "Trebuchet MS",system-ui,sans-serif;color:#7a5530}
+  .best{display:flex;align-items:center;gap:.4em;font-size:2.4cqw}
+  .best i{display:block;height:2em;cursor:default}
+  .best i:hover,.best i:active{transform:none}
+  .count{font-size:5.4cqw;line-height:1}
+  .play{background-image:url("art/UI/Play Button.webp");aspect-ratio:451/227}
+  #title .play{width:21cqw}
+  .frame .play{width:27cqw}
+  #pause .play{width:52cqw}
+  /* bar buttons (his sheet): the label lives only inside the coloured glass, between the round ends (measured on
+     the sheet: glass = 8% in from the sides, 16% from top and bottom; round ends take ~7% more). Sizes in cqw of the bar */
+  .barB{position:relative;container-type:inline-size;color:#fff;white-space:nowrap}
+  .barB .lbl{position:absolute;left:15%;right:15%;top:16%;bottom:16%;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;line-height:1;overflow:hidden}
+  .barB .lbl.ol{text-shadow:-1.5px -1.5px 0 #3a2208,1.5px -1.5px 0 #3a2208,-1.5px 1.5px 0 #3a2208,1.5px 1.5px 0 #3a2208,0 2px 0 #3a2208}
+  .barB .m{display:block;font-size:10cqw}
+  .barB .s{display:block;font:700 6.2cqw "Trebuchet MS",sans-serif;margin-top:.2em}
+  #contBtn .m{font-size:8.6cqw}
+  .frame .barB{width:36cqw}             /* death board: one tidy column of equal bars */
+  #pause .barB{width:52cqw}
+  /* loss board: 5 stars above it (user 2026-12-15) = cows stolen out of COWS_NEEDED, so a lost run never shows all 5;
+     the board is a bit smaller here so board + stars still fit the screen. His star.png as made; an empty place is a
+     dark slot cut in his star's own shape (mask), and his star pops onto it, covering it whole */
+  /* the HUD boards end at (12 + 158 * HUD_S) / 1280 of the width = 6.875vw: board + stars (~.82 pw tall) stay under them */
+  #death{flex-direction:column;box-sizing:border-box;padding-top:calc(6.875vw + 1vh);--pw:min(92vw,calc((98vh - 6.875vw) / .82),600px)}
+  #death .pnl{width:var(--pw)}
+  .stars{display:flex;gap:calc(var(--pw) * .012);margin-bottom:calc(var(--pw) * .012);pointer-events:none}
+  .stars .slot{position:relative;width:calc(var(--pw) * .11);aspect-ratio:136/130;background-color:rgba(60,30,8,.5);
+        -webkit-mask:url("art/UI/star.webp") center/contain no-repeat;mask:url("art/UI/star.webp") center/contain no-repeat;
+        animation:stIn .3s both}
+  .stars .on{-webkit-mask:none;mask:none;background:none}
+  .stars .on i{position:absolute;inset:0;background:url("art/UI/star.webp") center/contain no-repeat;
+        animation:stPop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:inherit}
+  @keyframes stIn{from{opacity:0;transform:scale(.6)}}
+  @keyframes stPop{from{opacity:0;transform:scale(0) rotate(-40deg)}}
+  #contWrap{display:none;flex-direction:column;align-items:center}
+  #contWrap.on{display:flex}
+  #contNote{margin:.25em 0 0;font:700 1.8cqw "Trebuchet MS",sans-serif;color:#b23a12}
+  #contNote:empty{display:none}
+  /* title: Settings and About under Play */
+  .mrow{display:flex;gap:3cqw;justify-content:center}
+  #title .mrow .barB{width:21cqw}
+  .frame .sign h2{margin:0;font-size:1em}
+  /* Settings: two volume sliders, the 10 languages, back */
+  .vol{display:flex;align-items:center;gap:2.5cqw;width:88%;font:700 3.2cqw "Trebuchet MS",system-ui,sans-serif;color:#5b3a1a}
+  .vol span{flex:0 0 24%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vol input{flex:1;-webkit-appearance:none;appearance:none;height:2.4cqw;margin:1.4cqw 0;border-radius:99px;cursor:pointer;outline:none;
+        background:linear-gradient(90deg,#4cc93a var(--v,100%),#8a5a2b var(--v,100%));box-shadow:inset 0 .3cqw .5cqw rgba(0,0,0,.35)}
+  .vol input::-webkit-slider-thumb{-webkit-appearance:none;width:5cqw;height:5cqw;border-radius:50%;border:.5cqw solid #6b4220;
+        background:radial-gradient(circle at 35% 35%,#d6ffb0,#3fbf2a 60%,#2a8a1c);box-shadow:0 .3cqw .5cqw rgba(0,0,0,.4)}
+  .vol input::-moz-range-thumb{width:4cqw;height:4cqw;border-radius:50%;border:.5cqw solid #6b4220;
+        background:radial-gradient(circle at 35% 35%,#d6ffb0,#3fbf2a 60%,#2a8a1c)}
+  #langs{display:grid;grid-template-columns:repeat(5,1fr);gap:.9cqw;width:94%}
+  #langs button,.links a{font:700 2.1cqw "Trebuchet MS",system-ui,sans-serif;color:#5b3a1a;background:#f6e6c4;border:.35cqw solid #a77a45;
+        border-radius:1.4cqw;padding:.6cqw .2cqw;cursor:pointer;white-space:nowrap;overflow:hidden;text-decoration:none}
+  #langs button:hover,.links a:hover{background:#fff4da}
+  #langs button{font-size:1.95cqw;padding-inline:0}
+  #langs button.on{background:#4cc93a;border-color:#2a7a1c;color:#fff;text-shadow:0 .15cqw 0 #1d5a12}
+  .back{width:13cqw;aspect-ratio:238/150}
+  /* About: who made it, his pages */
+  .credit{margin:0;font:700 2.6cqw/1.25 "Trebuchet MS",system-ui,sans-serif;max-width:92%;text-wrap:balance}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:.9cqw;width:92%}
+  .links a{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font:900 2.6cqw "Arial Black",sans-serif}
+  .links a span{font:700 2cqw "Trebuchet MS",sans-serif;opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="bar">
+  <button class="ico art pe" id="pauseBtn" data-sp="25,561,180,164" data-tt="tPause" title="Pause" aria-label="Pause" style="display:none"></button>
+  <button class="ico art pe" id="muteBtn" data-sp="211,562,174,163" data-tt="tSound" title="Sound" aria-label="Sound"></button>
+  <a class="ico art pe" id="homeBtn" data-sp="995,578,238,150" href="/online/" data-tt="tHome" title="More games" aria-label="More games" style="display:none"></a>
+</div>
+<button id="beamBtn" class="pe" data-t="beam">BEAM</button>
+
+<div class="scr show" id="title"><div class="pnl">
+  <!-- the name bends with his red sign: Board.png's own pixels (780 x 660). The sign arches ~10 px up in the middle;
+       the text fits between its bolts (x 165..615) and is centred on the plank's middle line -->
+  <svg class="arcTitle" viewBox="0 0 780 660" role="img" aria-label="Oldies vs Alien">
+    <path id="signArc" d="M165,245 Q390,225 615,245" fill="none"/>
+    <text class="sh" transform="translate(0,5)"><textPath href="#signArc" startOffset="50%" text-anchor="middle" textLength="440" lengthAdjust="spacingAndGlyphs">OLDIES <tspan font-size="34">vs</tspan> ALIEN</textPath></text>
+    <text class="fg"><textPath href="#signArc" startOffset="50%" text-anchor="middle" textLength="440" lengthAdjust="spacingAndGlyphs">OLDIES <tspan font-size="34" fill="#ffe27a">vs</tspan> ALIEN</textPath></text>
+  </svg>
+  <div class="box paper">
+    <p class="story" id="story"></p>   <!-- all words: js/lang.js -->
+    <button class="art play" id="playBtn" aria-label="Play"></button>
+    <div class="mrow">
+      <button class="art barB" id="setBtn" data-sp="47,205,355,101"><span class="lbl ol"><span class="m" data-t="settings">SETTINGS</span></span></button>
+      <button class="art barB" id="aboutBtn" data-sp="46,311,356,97"><span class="lbl ol"><span class="m" data-t="about">ABOUT</span></span></button>
+    </div>
+    <p class="keys" id="keysPC" data-t="keysPC">Arrows / WASD: fly &middot; hold SPACE: beam &middot; let go: drop / throw &middot; P: pause</p>
+    <p class="keys" id="keysTouch" data-t="keysTouch" style="display:none">Left thumb: fly &middot; hold BEAM: lift &middot; let go: drop / throw</p>
+    <div class="best"><i class="art" data-sp="29,778,212,197"></i><span id="bestTxt"></span></div>
+  </div>
+</div></div>
+
+<div class="scr" id="pause"><div class="pnl">
+  <div class="box planks">
+    <h2 class="ol" data-t="paused">PAUSED</h2>
+    <button class="art play" id="resumeBtn" aria-label="Resume"></button>
+    <button class="art barB" id="pMenuBtn" data-sp="47,205,355,101"><span class="lbl ol"><span class="m" data-t="menu">MENU</span></span></button>
+  </div>
+</div></div>
+
+<div class="scr blur" id="round"><div class="pnl frame" data-sp="420,21,696,484">
+  <div class="box sign"><h2 class="ol" style="margin:0;font-size:1em" data-t="stolen">COW STOLEN!</h2></div>
+  <div class="box paper">
+    <div class="count"><span data-t="cows">Cows</span>: <b id="rCows">1</b> / <b id="rN">5</b></div>
+    <button class="art play" id="nextBtn" aria-label="Next cow"></button>
+    <button class="art barB" id="rMenuBtn" data-sp="47,205,355,101"><span class="lbl ol"><span class="m" data-t="menu">MENU</span></span></button>
+  </div>
+</div></div>
+
+<div class="scr" id="death"><div class="stars" id="dStars" role="img"></div><div class="pnl frame" data-sp="420,21,696,484">
+  <div class="box sign"><h2 class="ol" style="margin:0;font-size:1em" data-t="down">SAUCER DOWN!</h2></div>
+  <div class="box paper">
+    <div class="count"><span data-t="cowsStolen">Cows stolen</span>: <b id="dCows">0</b> / <b id="dN">5</b></div>
+    <div id="contWrap"><button class="art barB" id="contBtn" data-sp="47,89,354,109"><span class="lbl ol"><span class="m" data-t="cont">CONTINUE</span><span class="s">watch an ad</span></span></button><p id="contNote"></p></div>
+    <button class="art barB" id="againBtn" data-sp="46,311,356,97"><span class="lbl ol"><span class="m" data-t="again">TRY AGAIN</span></span></button>
+    <button class="art barB" id="dMenuBtn" data-sp="47,205,355,101"><span class="lbl ol"><span class="m" data-t="menu">MENU</span></span></button>
+  </div>
+</div></div>
+
+<!-- Settings and About (user 2026-12-15): opened from the title board, on the same framed board as the round end -->
+<div class="scr blur" id="settings"><div class="pnl frame" data-sp="420,21,696,484">
+  <div class="box sign"><h2 class="ol" data-t="settings">SETTINGS</h2></div>
+  <div class="box paper">
+    <label class="vol"><span data-t="sound">Sound</span><input type="range" id="fxVol" min="0" max="100" step="1"></label>
+    <label class="vol"><span data-t="music">Music</span><input type="range" id="musVol" min="0" max="100" step="1"></label>
+    <div class="vol"><span data-t="lang">Language</span></div>
+    <div id="langs"></div>
+    <button class="art back" id="setBack" data-sp="995,578,238,150" data-tt="tBack" title="Back" aria-label="Back"></button>
+  </div>
+</div></div>
+<div class="scr blur" id="about"><div class="pnl frame" data-sp="420,21,696,484">
+  <div class="box sign"><h2 class="ol" data-t="about">ABOUT</h2></div>
+  <div class="box paper">
+    <p class="credit" id="credit"></p>
+    <div class="links" id="links"></div>
+    <button class="art back" id="aboutBack" data-sp="995,578,238,150" data-tt="tBack" title="Back" aria-label="Back"></button>
+  </div>
+</div></div>
+<!-- the site's shared rewarded-ads core (copy of Website/_tools/fgads-core.js) and this game's ONE HS reward place -->
+<script src="js/lock.js"></script>
+<script src="js/fgads.js"></script>
+<script src="js/reward.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
