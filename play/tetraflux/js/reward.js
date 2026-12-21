@@ -5,7 +5,7 @@
    The window itself is the site's shared one: /js/fg-reward.js (window.FGReward).
    Server side the game needs its row in hs_games ('tetraflux', active). */
 const FluxReward = (() => {
-  const GAME = 'tetraflux', ROUNDS = 1, COINS = 1, MIN_SECONDS = 60;
+  const GAME = 'tetraflux', ROUNDS = 10, COINS = 1, MIN_SECONDS = 150;
   let ready = null;
   function load() {
     if (window.FGReward) return Promise.resolve(window.FGReward);
