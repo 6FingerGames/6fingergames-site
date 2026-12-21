@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!--seo-->
+<title>Play SWIPE REFLEX Free Online — Free Browser Game | 6 finger games</title>
+<meta name="description" content="One card, one cue, under a second. Swipe, tap, dodge traps and build a streak as the music and the speed climb. Free in the browser on phone or PC.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://6fingergames.com/play/swipe-reflex/">
+<link rel="icon" type="image/png" href="/img/games/swipe-reflex/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play SWIPE REFLEX Free Online — Free Browser Game | 6 finger games">
+<meta property="og:description" content="One card, one cue, under a second. Swipe, tap, dodge traps and build a streak as the music and the speed climb. Free in the browser on phone or PC.">
+<meta property="og:url" content="https://6fingergames.com/play/swipe-reflex/">
+<meta property="og:image" content="https://6fingergames.com/img/games/swipe-reflex/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"SWIPE REFLEX","url":"https://6fingergames.com/play/swipe-reflex/","description":"One card, one cue, under a second. Swipe, tap, dodge traps and build a streak as the music and the speed climb. Free in the browser on phone or PC.","image":"https://6fingergames.com/img/games/swipe-reflex/hero.jpg","genre":"Reflex, arcade","gamePlatform":"Web browser (PC, Mac, phone, tablet)","applicationCategory":"Game","inLanguage":["English"],"playMode":"SinglePlayer","author":[{"@type":"Person","name":"Davit T."},{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]}],"publisher":{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]},"keywords":"swipe reflex, reflex game, swipe game, reaction time game, one finger game, browser reflex game","screenshot":[],"dateCreated":"2026-12-09","copyrightYear":2026,"copyrightHolder":{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]},"datePublished":"2026-12-21T13:05+04:00","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://6fingergames.com/play/swipe-reflex/"}}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2d7886af03684773bc5f4dea5da95359"}'></script>
+<!--/seo-->
+<style>
+  :root{
+    --chrome:#262633; --chrome2:#2e2e3e; --edge:#3d3d52;
+    --ink:#f2f3f8; --dim:#9aa0b5;
+    --blue:#38b6ff; --amber:#ffb02e; --green:#5dff8f;
+    --magenta:#ff4fd8; --coral:#ff6b4a; --red:#ff4d5e;
+    --slate:#8a8fa3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden}
+  body{
+    background:#1b1b26; color:var(--ink);
+    font-family:'Segoe UI',system-ui,Arial,sans-serif;
+    touch-action:none; user-select:none; -webkit-user-select:none;
+    overscroll-behavior:none;
+  }
+  #game{position:fixed;inset:0;display:block;touch-action:none}
+
+  /* ---------- HUD ---------- */
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between}
+  #topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:calc(8px + env(safe-area-inset-top)) 12px 6px;
+  }
+  .tb-group{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 0}
+  .tb-group:last-child{justify-content:flex-end}
+  #lives{display:flex;gap:5px}
+  .life{width:16px;height:16px;transform:rotate(45deg);border-radius:4px;
+    background:linear-gradient(135deg,#ff7a8a,var(--red));
+    box-shadow:0 0 10px rgba(255,77,94,.55);transition:all .25s}
+  .life.lost{background:#3a3a4c;box-shadow:none;opacity:.45;transform:rotate(45deg) scale(.72)}
+  #mid{display:flex;flex-direction:column;align-items:center;line-height:1;flex:0 0 auto}
+  #score{font-size:34px;font-weight:900;letter-spacing:1px;
+    text-shadow:0 2px 14px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+  #combo{font-size:15px;font-weight:800;color:var(--amber);height:18px;margin-top:2px;
+    font-variant-numeric:tabular-nums;transition:color .2s}
+  #combo.pop{animation:comboPop .28s ease-out}
+  #combo.hot{color:var(--magenta)}
+  @keyframes comboPop{0%{transform:scale(1.55)}100%{transform:scale(1)}}
+  #level{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--dim);
+    background:var(--chrome);border:1px solid var(--edge);border-radius:999px;
+    padding:5px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .iconbtn{
+    pointer-events:auto;width:42px;height:42px;border-radius:12px;cursor:pointer;
+    background:var(--chrome);border:1px solid var(--edge);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s;
+  }
+  .iconbtn:hover{background:var(--chrome2)}
+  .iconbtn:active{transform:scale(.92)}
+  .iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .iconbtn.off{color:var(--dim)}
+
+  /* ---------- pads ---------- */
+  #pads{
+    pointer-events:auto;display:flex;gap:10px;
+    width:min(520px,100%);margin:0 auto;
+    padding:0 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  .pad{
+    flex:1;height:84px;border-radius:20px;cursor:pointer;border:1px solid var(--edge);
+    background:linear-gradient(180deg,var(--chrome2),var(--chrome));
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .07s,box-shadow .12s,border-color .12s;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+  }
+  .pad svg{width:38px;height:38px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .pad.left svg{stroke:var(--blue)} .pad.right svg{stroke:var(--amber)} .pad.tap svg{stroke:var(--green)}
+  .pad.tap{flex:1.25}
+  .pad:active,.pad.hit{transform:scale(.94)}
+  .pad.left.hit{box-shadow:0 0 24px rgba(56,182,255,.5);border-color:var(--blue)}
+  .pad.right.hit{box-shadow:0 0 24px rgba(255,176,46,.5);border-color:var(--amber)}
+  .pad.tap.hit{box-shadow:0 0 24px rgba(93,255,143,.5);border-color:var(--green)}
+
+  /* ---------- overlays ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;
+    background:rgba(18,18,28,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    opacity:0;pointer-events:none;transition:opacity .22s;
+  }
+  .overlay.show{opacity:1;pointer-events:auto}
+  .panel{
+    background:linear-gradient(180deg,#2c2c3d,#232331);
+    border:1px solid var(--edge);border-radius:24px;
+    padding:26px 30px;display:flex;flex-direction:column;align-items:center;gap:16px;
+    box-shadow:0 24px 70px rgba(0,0,0,.55);max-width:min(420px,92vw);
+    transform:translateY(10px);transition:transform .22s;
+  }
+  .overlay.show .panel{transform:translateY(0)}
+
+  #logo{display:flex;flex-direction:column;align-items:center;line-height:.95}
+  #logo .l1{font-size:52px;font-weight:900;letter-spacing:4px;
+    background:linear-gradient(90deg,var(--blue),var(--magenta));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  #logo .l2{font-size:30px;font-weight:900;letter-spacing:12px;color:var(--ink);margin-top:4px;text-indent:12px}
+  .hintrow{display:flex;gap:14px;align-items:center}
+  .hintrow svg{width:30px;height:30px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .hintrow .hL{stroke:var(--blue)} .hintrow .hT{stroke:var(--green)} .hintrow .hR{stroke:var(--amber)}
+  .bestchip{display:flex;align-items:center;gap:7px;color:var(--dim);font-weight:800;font-size:14px;
+    background:#1e1e2b;border:1px solid var(--edge);padding:7px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+  .bestchip svg{width:16px;height:16px;fill:var(--amber);stroke:none}
+  .bigbtn{
+    pointer-events:auto;cursor:pointer;border:none;border-radius:18px;
+    min-width:180px;min-height:64px;padding:14px 30px;
+    font-family:inherit;font-size:20px;font-weight:900;letter-spacing:2px;color:#14141e;
+    background:linear-gradient(135deg,var(--green),#2ee6a8);
+    box-shadow:0 8px 26px rgba(93,255,143,.35);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .1s,box-shadow .15s;animation:breathe 1.6s ease-in-out infinite;
+  }
+  .bigbtn:active{transform:scale(.94)}
+  .bigbtn svg{width:24px;height:24px;fill:#14141e;stroke:none}
+  @keyframes breathe{0%,100%{box-shadow:0 8px 26px rgba(93,255,143,.3)}50%{box-shadow:0 8px 38px rgba(93,255,143,.6)}}
+  .btnrow{display:flex;gap:12px}
+  .btnrow .iconbtn{width:58px;height:58px;border-radius:16px}
+  .btnrow .iconbtn svg{width:26px;height:26px}
+
+  #endScore{font-size:64px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;
+    background:linear-gradient(90deg,var(--blue),var(--magenta));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  #newBest{display:none;align-items:center;gap:6px;color:var(--amber);font-weight:900;font-size:14px;letter-spacing:2px}
+  #newBest.show{display:flex;animation:comboPop .4s ease-out}
+  #newBest svg{width:18px;height:18px;fill:var(--amber)}
+  #stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+  .stat{background:#1e1e2b;border:1px solid var(--edge);border-radius:14px;padding:10px 4px;
+    display:flex;flex-direction:column;align-items:center;gap:3px}
+  .stat b{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+  .stat span{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--dim)}
+  .stat.c1 b{color:var(--amber)} .stat.c2 b{color:var(--green)} .stat.c3 b{color:var(--blue)} .stat.c4 b{color:var(--magenta)}
+
+  @media (max-width:440px){
+    .iconbtn{width:34px;height:34px;border-radius:10px}
+    .iconbtn svg{width:17px;height:17px}
+    #level{font-size:10px;padding:4px 8px}
+    .life{width:12px;height:12px}
+    #score{font-size:26px}
+    #topbar{gap:5px;padding-left:8px;padding-right:8px}
+    .tb-group{gap:5px}
+  }
+  @media (max-height:560px){
+    #score{font-size:26px} .pad{height:64px} #logo .l1{font-size:38px} #logo .l2{font-size:22px}
+    .panel{padding:16px 22px;gap:10px} #endScore{font-size:44px}
+  }
+
+  /* ---------- v2 additions ---------- */
+  .bigbtn.sec{background:linear-gradient(135deg,#ffd45a,#f0a81c);box-shadow:0 8px 26px rgba(255,190,60,.3);animation:none;min-height:54px;font-size:16px}
+  .bigbtn.sec[hidden]{display:none}
+  .homebtn{display:none;text-decoration:none;pointer-events:auto}
+  .homebtn.on{display:flex}
+  .steelnote{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--dim);text-align:center;line-height:1.5}
+  .steelnote b{color:var(--amber)}
+  #medals{display:flex;gap:8px;justify-content:center}
+  .medal{width:46px;height:46px;border-radius:50%;border:2px solid #44445a;background:#1e1e2b;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#5a5a74;letter-spacing:.5px;position:relative}
+  .medal b{font-size:15px;line-height:1}
+  .medal.got{border-color:var(--mc);color:var(--mc);box-shadow:0 0 10px var(--mc)}
+  .medal.new{animation:comboPop .5s ease-out;background:#2c2c3d;box-shadow:0 0 22px var(--mc)}
+  #streakBox{width:100%;display:flex;flex-direction:column;gap:6px}
+  #streakTop{display:flex;justify-content:space-between;font-size:11px;font-weight:900;letter-spacing:1px;color:var(--dim)}
+  #streakTop b{color:var(--ink)}
+  #streakBar{height:10px;border-radius:6px;background:#1e1e2b;border:1px solid var(--edge);overflow:hidden}
+  #streakFill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--magenta),var(--amber));transition:width .5s}
+  #nextMedal{font-size:12px;font-weight:800;color:var(--amber);text-align:center;letter-spacing:.5px;min-height:15px}
+
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="tb-group"><div id="lives"></div></div>
+    <div id="mid"><div id="score">0</div><div id="combo"></div></div>
+    <div class="tb-group">
+      <div id="level">LV 1</div>
+      <button class="iconbtn" id="btnMute" title="Sound"></button>
+      <button class="iconbtn" id="btnPause" title="Pause">
+        <svg viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+      </button>
+      <button class="iconbtn" id="btnFull" title="Fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="pads">
+    <button class="pad left" id="padL" title="Swipe left">
+      <svg viewBox="0 0 24 24"><polyline points="14 5 7 12 14 19"/><line x1="7" y1="12" x2="20" y2="12"/></svg>
+    </button>
+    <button class="pad tap" id="padT" title="Tap">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" opacity=".45"/></svg>
+    </button>
+    <button class="pad right" id="padR" title="Swipe right">
+      <svg viewBox="0 0 24 24"><polyline points="10 5 17 12 10 19"/><line x1="4" y1="12" x2="17" y2="12"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- TITLE -->
+<div class="overlay show" id="ovTitle">
+  <div class="panel">
+    <div id="logo"><span class="l1">SWIPE</span><span class="l2">REFLEX</span></div>
+    <div class="hintrow">
+      <svg class="hL" viewBox="0 0 24 24"><polyline points="14 5 7 12 14 19"/><line x1="7" y1="12" x2="20" y2="12"/></svg>
+      <svg class="hT" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" opacity=".45"/></svg>
+      <svg class="hR" viewBox="0 0 24 24"><polyline points="10 5 17 12 10 19"/><line x1="4" y1="12" x2="17" y2="12"/></svg>
+    </div>
+    <div class="bestchip"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span id="titleBest">0</span></div>
+    <div class="steelnote"><b>100 IN A ROW</b> = 1 HARD STEEL COIN<br>one miss and the streak is gone</div>
+    <button class="bigbtn" id="btnPlay"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg>PLAY</button>
+    <a class="iconbtn homebtn" id="homeT" href="/online/" title="More games" aria-label="More games"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></a>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div class="overlay" id="ovPause">
+  <div class="panel">
+    <div class="btnrow">
+      <button class="iconbtn" id="btnResume" title="Resume"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="currentColor" stroke="none"/></svg></button>
+      <button class="iconbtn" id="btnRestartP" title="Restart"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><polyline points="20 3 20 7 16 7"/></svg></button>
+      <button class="iconbtn" id="btnMuteP" title="Sound"></button>
+      <button class="iconbtn" id="btnFullP" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <a class="iconbtn homebtn" id="homeP" href="/online/" title="More games" aria-label="More games"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- END -->
+<div class="overlay" id="ovEnd">
+  <div class="panel">
+    <div id="newBest"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>NEW BEST</div>
+    <div id="endScore">0</div>
+    <div id="medals"></div>
+    <div id="stats">
+      <div class="stat c1"><b id="stCombo">0</b><span>COMBO</span></div>
+      <div class="stat c2"><b id="stCards">0</b><span>CARDS</span></div>
+      <div class="stat c3"><b id="stReact">-</b><span>AVG MS</span></div>
+      <div class="stat c4"><b id="stBest">0</b><span>BEST</span></div>
+    </div>
+    <div id="streakBox">
+      <div id="streakTop"><span>STEEL STREAK</span><span><b id="stkBest">0</b> / 100</span></div>
+      <div id="streakBar"><div id="streakFill"></div></div>
+    </div>
+    <div id="nextMedal"></div>
+    <button class="bigbtn sec" id="btnCont" hidden>WATCH AD: +1 LIFE</button>
+    <button class="bigbtn" id="btnAgain"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#14141e" stroke-width="2.6" stroke-linecap="round"/><polyline points="20 3 20 7 16 7" fill="none" stroke="#14141e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>AGAIN</button>
+    <a class="iconbtn homebtn" id="homeE" href="/online/" title="More games" aria-label="More games"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></a>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/lock.js"></script>
+<script src="fgads.js"></script>
+<script src="js/reward.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
