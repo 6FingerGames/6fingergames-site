@@ -324,3 +324,12 @@ a.card:hover{background:var(--card-hi);border-color:#3a3a43;transform:translateY
 .adstats .adok b{color:#3ddc84}
 .adstats .adno{border-color:#e5484d;background:rgba(229,72,77,.12)}
 .adstats .adno b{color:#ff6369}
+/* guides: who wrote it and when it last changed */
+.doc .byline{color:var(--dim);font-size:14px;margin:-16px 0 24px}
+.doc .byline a{color:var(--accent);text-decoration:none}
+/* guides: screenshots with a caption */
+.doc figure.shot{margin:18px 0 22px}
+.doc figure.shot img{display:block;width:100%;height:auto;border-radius:12px;background:#0b0b0f}
+.doc figure.shot figcaption{color:var(--dim);font-size:14px;margin-top:8px;line-height:1.5}
+/* About: the studio logo above the heading (square, never stretched) */
+.doc .studio-logo{display:block;width:120px;height:120px;object-fit:contain;margin:0 0 18px;border-radius:20px}
