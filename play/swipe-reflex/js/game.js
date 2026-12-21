@@ -293,6 +293,7 @@ function padFlash(a){
   setTimeout(()=>el.classList.remove('hit'),130);
 }
 window.addEventListener('keydown',e=>{
+  if(ovAbout.classList.contains('show')){ if(e.key==='Escape'){ closeAbout(); e.preventDefault(); } return; }
   if(e.repeat || (typeof SwipeReward!=="undefined"&&SwipeReward.open)) return;
   const k=e.key;
   if(k==='ArrowLeft'||k==='a'||k==='A'){ e.preventDefault(); press('L'); }
@@ -342,6 +343,20 @@ $('btnMuteP').addEventListener('click',()=>{ audio(); setMuted(!S.muted); });
 $('btnFull').addEventListener('click',toggleFull);
 $('btnFullP').addEventListener('click',toggleFull);
 $('btnCont').addEventListener('click',continueByAd);
+// About: who made it, then the studio's contacts and pages (each opens in a new tab; an empty link in CFG is left out)
+const ovAbout=$('ovAbout');
+(function buildAbout(){
+  const a=CFG.about; if(!a) return;
+  const link=(href,name,what)=>href?'<a href="'+href+'" target="_blank" rel="noopener"><b>'+name+'</b><span>'+what+'</span></a>':'';
+  $('aboutBy').textContent='This game was made by '+(a.author||a.studio)+' and is the property of '+a.studio+'.';
+  $('aboutLinks').innerHTML=link(a.email&&'mailto:'+a.email,'E-mail',a.email)+link(a.youtube,'YouTube','@6FingerGames')+link(a.tiktok,'TikTok','@6fingergames')+
+    link(a.itch,'itch.io',a.itch&&a.itch.replace(/^https?:\/\//,'').replace(/\/$/,''))+link(a.fab,'Fab','NEW VISION PRODUCTION')+link(a.site,'6fingergames.com','');
+})();
+function openAbout(){ ovAbout.classList.add('show'); }
+function closeAbout(){ ovAbout.classList.remove('show'); }
+document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',openAbout));
+$('btnAboutBack').addEventListener('click',closeAbout);
+ovAbout.addEventListener('pointerdown',e=>{ if(e.target===ovAbout) closeAbout(); });
 function toggleFull(){
   try{
     if(document.fullscreenElement) document.exitFullscreen();
