@@ -63,7 +63,7 @@ body::before{
 header{
   height:56px;flex:0 0 56px;display:flex;align-items:center;gap:10px;
   padding:env(safe-area-inset-top) 14px 0;
-  background:linear-gradient(rgba(22,22,42,.92),rgba(14,14,28,.78));backdrop-filter:blur(8px);
+  background:linear-gradient(rgba(22,22,42,.92),rgba(14,14,28,.78));
   border-bottom:1px solid var(--line);
 }
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:19px;letter-spacing:2px;white-space:nowrap}
@@ -179,7 +179,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 2px rgba(38,224,255,.5)}
 /* ---------- overlays ---------- */
 .overlay{
   position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
-  background:rgba(6,6,14,.8);backdrop-filter:blur(6px);
+  background:rgba(6,6,14,.88);
   opacity:1;transition:opacity .25s;overflow-y:auto;padding:20px;
 }
 .overlay.hidden{opacity:0;pointer-events:none}

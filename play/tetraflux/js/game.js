@@ -206,7 +206,7 @@ function musicTick(){
 
 
 /* ============================== canvas setup ============================== */
-const cv=document.getElementById('board'), ctx=cv.getContext('2d');
+let ctx;const cv=document.getElementById('board');ctx=cv.getContext('2d');
 let cell=32, boardPx=384, dpr=1;
 function resize(){
   const wrap=document.getElementById('boardWrap');
@@ -221,7 +221,7 @@ function resize(){
   const availW=window.innerWidth-panelsW-(small?4:24);
   const pad=small?44:60;
   boardPx=Math.max(220,Math.min(availH-(small?60:pad),availW-pad,560));
-  dpr=Math.min(window.devicePixelRatio||1,1.75);
+  dpr=Math.min(window.devicePixelRatio||1,window.innerWidth<=860?1.5:1.75);cellCache.clear();
   cv.style.width=boardPx+'px';cv.style.height=boardPx+'px';
   cv.width=Math.round(boardPx*dpr);cv.height=Math.round(boardPx*dpr);
   cell=boardPx/COLS;
@@ -637,9 +637,26 @@ function roundRect(x,y,w,h,r){
   ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
+const cellCache=new Map();
+function cellSprite(s,type,glow){
+  const key=type+"|"+Math.round(s*10)+"|"+glow+"|"+dpr;
+  let sp=cellCache.get(key);if(sp)return sp;
+  const gp=Math.ceil(glow*1.6)+2,sz=Math.ceil((s+gp*2)*dpr);
+  const cn=document.createElement("canvas");cn.width=sz;cn.height=sz;
+  const c=cn.getContext("2d"),save=ctx;
+  c.setTransform(dpr,0,0,dpr,0,0);
+  ctx=c;drawCellBase(gp,gp,s,type,glow);ctx=save;
+  sp={cn,gp,sz:sz/dpr};cellCache.set(key,sp);return sp;
+}
 function drawCell(x,y,s,type,alpha=1,glow=0){
-  const pad=Math.max(1,s*0.07),w=s-pad*2,rr=s*0.2;
+  const sp=cellSprite(s,type,glow);
   ctx.globalAlpha=alpha;
+  ctx.drawImage(sp.cn,x-sp.gp,y-sp.gp,sp.sz,sp.sz);
+  drawCellGlyph(x,y,s,type,alpha);
+  ctx.globalAlpha=1;
+}
+function drawCellBase(x,y,s,type,glow){
+  const pad=Math.max(1,s*0.07),w=s-pad*2,rr=s*0.2;
   if(glow>0){ctx.shadowColor=COLORS[type];ctx.shadowBlur=glow;}
   const gr=ctx.createLinearGradient(x,y,x+w*0.6,y+s);
   gr.addColorStop(0,LIGHTS[type]);gr.addColorStop(0.42,COLORS[type]);gr.addColorStop(1,DARKS[type]);
@@ -660,6 +677,8 @@ function drawCell(x,y,s,type,alpha=1,glow=0){
   ctx.lineTo(x+pad+1,y+pad+rr);ctx.quadraticCurveTo(x+pad+1,y+pad+1,x+pad+rr,y+pad+1);ctx.fill();
   ctx.strokeStyle='rgba(0,0,0,0.45)';ctx.lineWidth=1;
   roundRect(x+pad,y+pad,w,w,rr);ctx.stroke();
+}
+function drawCellGlyph(x,y,s,type,alpha){
   // distinct inner glyph per type (helps colour-blind players)
   ctx.strokeStyle='rgba(255,255,255,0.42)';ctx.fillStyle='rgba(255,255,255,0.42)';ctx.lineWidth=Math.max(1,s*0.05);
   const cx=x+s/2,cy=y+s/2,u=s*0.16;
@@ -675,14 +694,13 @@ function drawCell(x,y,s,type,alpha=1,glow=0){
     case 'B':{const pulse=0.6+0.4*Math.sin(G.time*8);ctx.globalAlpha=alpha*pulse;
       for(let i=0;i<4;i++){const a=i*Math.PI/4;ctx.moveTo(cx-Math.cos(a)*u,cy-Math.sin(a)*u);ctx.lineTo(cx+Math.cos(a)*u,cy+Math.sin(a)*u);}ctx.stroke();break;}
   }
-  ctx.globalAlpha=1;
 }
 function easeOut(x){return 1-Math.pow(1-x,3);}
 /* starfield behind everything: drifts toward the gravity side, streaks on every flip and round-up */
 const sc=document.getElementById('stars'),sctx=sc.getContext('2d');
-const STARS=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),z:0.25+Math.random()*0.75}));
+const STARS=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),z:0.25+Math.random()*0.75}));
 function drawStars(dt){
-  const W=window.innerWidth,H=window.innerHeight,d=Math.min(window.devicePixelRatio||1,1.5);
+  const W=window.innerWidth,H=window.innerHeight,d=1;
   if(sc.width!==Math.round(W*d)||sc.height!==Math.round(H*d)){sc.width=Math.round(W*d);sc.height=Math.round(H*d);}
   sctx.setTransform(d,0,0,d,0,0);sctx.clearRect(0,0,W,H);
   const g=GRAV[G.g],hot=G.feverOn>0,sp=(0.012+G.warp*0.45)*(hot?1.8:1);
@@ -718,10 +736,10 @@ function render(){
     fg.addColorStop(0,(hot?'rgba(255,46,166,':'rgba(38,224,255,')+(0.42*pulse)+')');fg.addColorStop(1,'rgba(38,224,255,0)');
     ctx.fillStyle=fg;
     if(horiz)ctx.fillRect(0,g0.dr===1?boardPx-cell*2.6:0,boardPx,cell*2.6);else ctx.fillRect(g0.dc===1?boardPx-cell*2.6:0,0,cell*2.6,boardPx);
-    ctx.strokeStyle=hot?'rgba(255,120,200,0.9)':'rgba(120,235,255,0.9)';ctx.lineWidth=2;ctx.shadowColor=hot?'#ff2ea6':'#26e0ff';ctx.shadowBlur=10;
+    ctx.strokeStyle=hot?'rgba(255,120,200,0.9)':'rgba(120,235,255,0.9)';ctx.lineWidth=2;
     ctx.beginPath();
     if(horiz){const y=g0.dr===1?boardPx-1:1;ctx.moveTo(0,y);ctx.lineTo(boardPx,y);}else{const x=g0.dc===1?boardPx-1:1;ctx.moveTo(x,0);ctx.lineTo(x,boardPx);}
-    ctx.stroke();ctx.shadowBlur=0;
+    ctx.stroke();
   }
   // grid
   ctx.strokeStyle='rgba(120,140,230,0.085)';ctx.lineWidth=1;
@@ -1101,6 +1119,7 @@ setDiffNote();applyLang();applyVol();resize();updateHud();updateGravBtns();updat
 document.getElementById('menuBest').textContent=G.best;
 let lastT=performance.now();
 function loop(now){
+  if(now-lastT<14){requestAnimationFrame(loop);return;}
   const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
   update(dt);render();drawStars(dt);
   requestAnimationFrame(loop);
