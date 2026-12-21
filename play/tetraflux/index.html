@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!--seo-->
+<title>Play TETRAFLUX Free Online — Free Browser Game | 6 finger games</title>
+<meta name="description" content="A block-dropping puzzle where you choose which wall is the floor. Flip gravity, clear lines both ways, chain bombs and fever, and survive ten rounds. Free on phone or PC.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://6fingergames.com/play/tetraflux/">
+<link rel="icon" type="image/png" href="/img/games/tetraflux/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play TETRAFLUX Free Online — Free Browser Game | 6 finger games">
+<meta property="og:description" content="A block-dropping puzzle where you choose which wall is the floor. Flip gravity, clear lines both ways, chain bombs and fever, and survive ten rounds. Free on phone or PC.">
+<meta property="og:url" content="https://6fingergames.com/play/tetraflux/">
+<meta property="og:image" content="https://6fingergames.com/img/games/tetraflux/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"TETRAFLUX","url":"https://6fingergames.com/play/tetraflux/","description":"A block-dropping puzzle where you choose which wall is the floor. Flip gravity, clear lines both ways, chain bombs and fever, and survive ten rounds. Free on phone or PC.","image":"https://6fingergames.com/img/games/tetraflux/hero.jpg","genre":"Puzzle, arcade","gamePlatform":"Web browser (PC, Mac, phone, tablet)","applicationCategory":"Game","inLanguage":["English","Georgian"],"playMode":"SinglePlayer","author":[{"@type":"Person","name":"Davit T."},{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]}],"publisher":{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]},"keywords":"tetraflux, gravity tetris, block puzzle, falling blocks game, gravity flip puzzle, browser puzzle game, free tetris style game","screenshot":["https://6fingergames.com/img/games/tetraflux/shots/01_start.jpg","https://6fingergames.com/img/games/tetraflux/shots/02_flip.jpg","https://6fingergames.com/img/games/tetraflux/shots/03_fever.jpg","https://6fingergames.com/img/games/tetraflux/shots/04_pulse.jpg","https://6fingergames.com/img/games/tetraflux/shots/05_round.jpg"],"dateCreated":"2026-12-07","copyrightYear":2026,"copyrightHolder":{"@type":"Organization","name":"6 finger games","url":"https://6fingergames.com/","logo":"https://6fingergames.com/img/studio-logo.png","email":"play@6fingergames.com","sameAs":["https://www.youtube.com/@6FingerGames","https://www.tiktok.com/@6fingergames","https://6fingergames.itch.io/","https://blastplugins.com/"]},"datePublished":"2026-12-21T14:20+04:00","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://6fingergames.com/play/tetraflux/"}}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2d7886af03684773bc5f4dea5da95359"}'></script>
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+/* fonts load async: never block the game on the network */
+(function(){var l=document.createElement('link');l.rel='stylesheet';
+l.href='https://fonts.googleapis.com/css2?family=Russo+One&family=Noto+Sans+Georgian:wght@400;600;800&family=Inter:wght@400;600;800&display=swap';
+document.head.appendChild(l);})();
+</script>
+<style>
+:root{
+  --bg:#0a0a14; --surface:#16162a; --surface2:#1f1f38; --line:#34345a;
+  --text:#f2f2fa; --dim:#9a9ac0;
+  --cyan:#26e0ff; --blue:#4f7cff; --magenta:#ff2ea6; --amber:#ffb020;
+  --green:#8fe332; --red:#ff4757; --violet:#b06cff; --gold:#ffd75e;
+  --disp:'Russo One','Noto Sans Georgian',system-ui,sans-serif;
+  --body:'Inter','Noto Sans Georgian',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--body);
+  overflow:hidden; line-height:1.45; user-select:none; -webkit-user-select:none; overscroll-behavior:none;
+}
+body::before{
+  content:""; position:fixed; inset:-6%; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(55% 45% at 10% 6%, rgba(38,224,255,.13), transparent 62%),
+    radial-gradient(48% 42% at 92% 10%, rgba(255,46,166,.12), transparent 62%),
+    radial-gradient(60% 55% at 50% 108%, rgba(79,124,255,.18), transparent 66%),
+    radial-gradient(34% 34% at 82% 78%, rgba(176,108,255,.10), transparent 60%);
+  animation:aurora 18s ease-in-out infinite alternate;
+}
+@keyframes aurora{0%{filter:hue-rotate(0deg);transform:scale(1)}100%{filter:hue-rotate(28deg);transform:scale(1.07)}}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--blue));border-radius:6px;border:2px solid var(--surface)}
+*{scrollbar-width:thin;scrollbar-color:var(--blue) var(--surface)}
+
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+
+/* ---------- header ---------- */
+header{
+  height:56px;flex:0 0 56px;display:flex;align-items:center;gap:10px;
+  padding:env(safe-area-inset-top) 14px 0;
+  background:linear-gradient(rgba(22,22,42,.92),rgba(14,14,28,.78));backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:19px;letter-spacing:2px;white-space:nowrap}
+.brand svg{filter:drop-shadow(0 0 7px rgba(38,224,255,.7))}
+.brand b{background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+header .sp{flex:1}
+.hbtn{
+  height:38px;min-width:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface2);color:var(--text);font-family:var(--body);font-weight:700;font-size:13px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  transition:transform .12s,border-color .12s,box-shadow .12s;
+}
+.hbtn:hover{border-color:var(--cyan);box-shadow:0 0 12px rgba(38,224,255,.4);transform:translateY(-1px)}
+.hbtn:active{transform:translateY(1px)}
+.hbtn svg{width:18px;height:18px;fill:currentColor}
+#muteBtn.muted{color:var(--red)}
+#volWrap{display:flex;align-items:center;gap:6px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:96px;height:6px;border-radius:4px;
+  background:linear-gradient(90deg,var(--cyan) var(--fill,70%),var(--line) var(--fill,70%));
+  outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--cyan) 60%);
+  border:2px solid #0e2a3a;box-shadow:0 0 8px rgba(38,224,255,.7);cursor:grab;
+}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:var(--cyan);
+  border:2px solid #0e2a3a;box-shadow:0 0 8px rgba(38,224,255,.7);cursor:grab;
+}
+input[type=range]:focus-visible{box-shadow:0 0 0 2px rgba(38,224,255,.5)}
+
+/* ---------- stage ---------- */
+#stage{flex:1;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px;min-height:0}
+.panel{width:158px;display:flex;flex-direction:column;gap:12px}
+.card{
+  background:linear-gradient(160deg,rgba(31,31,56,.92),rgba(18,18,34,.92));
+  border:1px solid var(--line);border-radius:14px;padding:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.card h3{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.mini{display:block;margin:0 auto;background:#0d0d1a;border-radius:10px;border:1px solid #2c2c4c}
+#scoreVal{font-family:var(--disp);font-size:30px;color:var(--cyan);text-shadow:0 0 16px rgba(38,224,255,.6);line-height:1.15}
+.statrow{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:6px}
+.statrow b{color:var(--text);font-weight:800}
+#bestVal{color:var(--gold)}
+.bar{height:12px;border-radius:7px;background:#0d0d1a;border:1px solid #2c2c4c;overflow:hidden}
+.bar>i{display:block;height:100%;width:0%;border-radius:7px;transition:width .18s}
+#feverFill{background:linear-gradient(90deg,var(--amber),var(--magenta));box-shadow:0 0 10px rgba(255,46,166,.6)}
+#roundFill,#mRoundFill{background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px rgba(38,224,255,.5)}
+#feverCard.hot{border-color:var(--magenta);box-shadow:0 0 20px rgba(255,46,166,.5)}
+#feverCard.hot h3{color:var(--magenta)}
+#roundCard .rt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#roundCard .rt b{font-family:var(--disp);font-size:20px;color:var(--text)}
+#roundCard .rt span{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.nextSlot{margin-bottom:8px}
+.nextSlot:last-child{margin-bottom:0}
+
+/* ---------- board ---------- */
+#boardWrap{position:relative;padding:30px;flex:0 1 auto}
+#board{
+  display:block;background:#0a0a14;border-radius:12px;
+  border:1px solid #3c3c68;box-shadow:0 0 0 1px rgba(38,224,255,.16),0 0 40px rgba(79,124,255,.16),0 14px 44px rgba(0,0,0,.65),inset 0 0 60px rgba(8,8,24,.7);
+  touch-action:none;cursor:crosshair;
+}
+.gbtn{
+  position:absolute;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface2);color:var(--dim);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:color .15s,border-color .15s,box-shadow .15s,transform .12s;z-index:3;
+}
+.gbtn svg{width:22px;height:22px;fill:currentColor}
+.gbtn:hover{color:var(--cyan);border-color:var(--cyan);transform:scale(1.08)}
+.gbtn.active{color:#04121c;border-color:var(--cyan);box-shadow:0 0 18px rgba(38,224,255,.9);background:var(--cyan)}
+.gbtn.cooling{opacity:.55}
+.gbtn.tip{animation:tipPulse 1.1s ease-in-out infinite}
+@keyframes tipPulse{0%,100%{box-shadow:0 0 4px rgba(38,224,255,.2)}50%{box-shadow:0 0 18px rgba(38,224,255,.85);border-color:var(--cyan)}}
+#gTop{top:-8px;left:50%;margin-left:-22px}
+#gBottom{bottom:-8px;left:50%;margin-left:-22px}
+#gLeft{left:-8px;top:50%;margin-top:-22px}
+#gRight{right:-8px;top:50%;margin-top:-22px}
+#gBottom svg{transform:rotate(180deg)} #gLeft svg{transform:rotate(-90deg)} #gRight svg{transform:rotate(90deg)}
+
+/* ---------- pad ---------- */
+#pad{
+  flex:0 0 auto;display:flex;gap:10px;justify-content:center;align-items:center;
+  padding:10px 12px calc(14px + env(safe-area-inset-bottom));
+}
+.pbtn{
+  height:58px;min-width:64px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--surface2),#14142a);color:var(--text);
+  font-family:var(--disp);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 4px 0 #0b0b18,0 8px 16px rgba(0,0,0,.45);
+  transition:transform .08s,box-shadow .08s,border-color .12s;touch-action:none;
+}
+.pbtn svg{width:24px;height:24px;fill:currentColor}
+.pbtn:hover{border-color:var(--cyan)}
+.pbtn:active,.pbtn.pressed{transform:translateY(3px);box-shadow:0 1px 0 #0b0b18,0 3px 8px rgba(0,0,0,.45)}
+#dropBtn{min-width:120px;background:linear-gradient(160deg,#1e6f9e,#134a74);border-color:#2f9fd8;color:#eaf7ff}
+#dropBtn:hover{box-shadow:0 4px 0 #0b0b18,0 0 18px rgba(38,224,255,.55)}
+#holdBtn{color:var(--amber)}
+#rotBtn{color:var(--magenta)}
+
+/* ---------- mobile hud ---------- */
+#mHud{display:none;gap:8px;padding:8px 12px 0;align-items:stretch}
+#mHud .card{flex:1;padding:8px 10px;display:flex;flex-direction:column;justify-content:center}
+#mScore{font-family:var(--disp);font-size:20px;color:var(--cyan)}
+#mHud .statrow{margin-top:2px}
+#mHud .mini{width:52px;height:52px}
+#mHud .bar{height:7px;margin-top:6px}
+
+/* ---------- overlays ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  background:rgba(6,6,14,.8);backdrop-filter:blur(6px);
+  opacity:1;transition:opacity .25s;overflow-y:auto;padding:20px;
+}
+.overlay.hidden{opacity:0;pointer-events:none}
+.dialog{
+  width:min(440px,94vw);background:linear-gradient(165deg,#23233f,#15152b);
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;text-align:center;
+  box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 46px rgba(79,124,255,.18);
+  transition:transform .3s cubic-bezier(.2,1.4,.4,1);margin:auto;
+}
+.overlay.hidden .dialog{transform:translateY(26px)}
+.logo{font-family:var(--disp);font-size:42px;letter-spacing:3px;line-height:1.1;
+  background:linear-gradient(92deg,var(--cyan) 10%,var(--violet) 50%,var(--magenta) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(38,224,255,.45));animation:logoPulse 4s ease-in-out infinite;
+}
+@keyframes logoPulse{50%{filter:drop-shadow(0 0 26px rgba(255,46,166,.55))}}
+.tagline{color:var(--dim);margin:6px 0 16px;font-size:14px}
+.diffRow{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.chip{
+  flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);
+  color:var(--dim);font-weight:800;font-size:13px;cursor:pointer;font-family:var(--body);
+  transition:all .15s;line-height:1.4;
+}
+.chip:hover{border-color:var(--cyan);color:var(--text)}
+.chip.sel{background:linear-gradient(160deg,#175d84,#0f3d63);border-color:var(--cyan);color:#fff;box-shadow:0 0 14px rgba(38,224,255,.45)}
+.diffNote{font-size:12px;color:var(--dim);min-height:34px;margin-bottom:10px;line-height:1.35}
+.diffNote b{color:var(--gold)}
+.bigbtn{
+  width:100%;height:62px;border-radius:16px;border:none;cursor:pointer;
+  font-family:var(--disp);font-size:20px;letter-spacing:2px;color:#04121c;
+  background:linear-gradient(92deg,var(--cyan),var(--blue));
+  box-shadow:0 6px 0 #0d3a56,0 12px 26px rgba(38,224,255,.35);
+  transition:transform .1s,box-shadow .1s,filter .15s;
+}
+.bigbtn:hover{filter:brightness(1.12)}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d3a56,0 5px 12px rgba(38,224,255,.3)}
+.bigbtn.alt{background:linear-gradient(92deg,var(--magenta),var(--violet));color:#fff;box-shadow:0 6px 0 #5a1140,0 12px 26px rgba(255,46,166,.3)}
+.bigbtn.alt:active{box-shadow:0 2px 0 #5a1140}
+.bigbtn.ad{background:linear-gradient(92deg,var(--gold),var(--amber));color:#2a1a00;box-shadow:0 6px 0 #6a4600,0 12px 26px rgba(255,176,32,.3);height:54px;font-size:16px;margin-bottom:12px}
+.bigbtn.ad:active{box-shadow:0 2px 0 #6a4600}
+.ghostbtn{
+  width:100%;height:46px;margin-top:10px;border-radius:14px;border:1px solid var(--line);
+  background:transparent;color:var(--dim);font-weight:800;font-size:14px;cursor:pointer;font-family:var(--body);
+  transition:all .15s;display:flex;align-items:center;justify-content:center;text-decoration:none;
+}
+.ghostbtn:hover{border-color:var(--cyan);color:var(--text)}
+.rowbtns{display:flex;gap:10px}
+.rowbtns .ghostbtn{flex:1}
+.hints{display:flex;justify-content:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.hint{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--dim);font-size:11px;font-weight:600}
+.hint .ic{
+  min-width:44px;height:34px;padding:0 6px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--cyan);font-family:var(--disp);font-size:12px;
+}
+.bestLine{margin-top:14px;color:var(--gold);font-weight:800;font-size:14px}
+#overTitle{font-family:var(--disp);font-size:34px;color:var(--red);text-shadow:0 0 22px rgba(255,71,87,.55);letter-spacing:2px}
+#overScore{font-family:var(--disp);font-size:52px;color:var(--cyan);text-shadow:0 0 24px rgba(38,224,255,.6);margin:8px 0 2px;line-height:1.15}
+#newBest{display:none;color:#06121c;background:linear-gradient(90deg,var(--gold),var(--amber));font-weight:800;font-size:13px;border-radius:20px;padding:5px 14px;margin:6px auto 0;width:max-content;box-shadow:0 0 16px rgba(255,215,94,.6);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.overStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.overStats .cell{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.overStats .cell span{display:block;font-size:11px;color:var(--dim);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.overStats .cell b{font-family:var(--disp);font-size:22px;color:var(--text)}
+.pauseVol{display:flex;align-items:center;gap:10px;justify-content:center;margin:16px 0 4px;color:var(--dim);font-size:13px;font-weight:600}
+.pauseVol input{width:150px}
+h2.ptitle{font-family:var(--disp);font-size:26px;letter-spacing:2px;color:var(--text);margin-bottom:14px}
+
+/* about */
+#about .dialog{width:min(480px,94vw);text-align:left}
+#about h2.ptitle{text-align:center}
+#about .abt{font-size:14px;color:#cfcfe8;margin-bottom:10px}
+#about .abt b{color:var(--cyan)}
+#about .keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0;font-size:13px;color:var(--dim);align-items:center}
+#about .keys kbd{font-family:var(--disp);font-size:12px;color:var(--cyan);background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:2px 8px;white-space:nowrap}
+#aboutBy{font-size:12.5px;color:var(--dim);margin:14px 0 8px;text-align:center}
+#aboutLinks{display:flex;flex-direction:column;gap:6px}
+#aboutLinks a{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;color:var(--text);
+  background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+#aboutLinks a:hover{border-color:var(--cyan)} #aboutLinks b{font-weight:800} #aboutLinks span{color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .panel{display:none}
+  #mHud{display:flex}
+  #stage{padding:6px;gap:0}
+  #boardWrap{padding:26px}
+  header{padding:env(safe-area-inset-top) 8px 0;gap:6px}
+  .brand{font-size:15px;letter-spacing:1px}
+  #volWrap input{width:64px}
+  .pbtn{height:54px;min-width:56px}
+  #dropBtn{min-width:96px}
+  #pad{gap:8px;padding:6px 8px calc(12px + env(safe-area-inset-bottom))}
+}
+@media (max-width:480px){
+  #volWrap{display:none}
+  .gbtn{width:38px;height:38px}
+  #gTop,#gBottom{margin-left:-19px}
+  #gLeft,#gRight{margin-top:-19px}
+  .logo{font-size:34px}
+  .pbtn{height:50px;min-width:46px;border-radius:12px}
+  .pbtn svg{width:20px;height:20px}
+  #dropBtn{min-width:76px}
+  #pad{gap:6px;padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
+  #mHud{gap:5px;padding:5px 6px 0}
+  #mHud .card{padding:6px 8px;border-radius:12px}
+  #mHud .card h3{margin-bottom:4px;font-size:10px}
+  #mHud .mini{width:46px;height:46px}
+  #mScore{font-size:19px}
+  #mHud .statrow{font-size:12px;margin-top:1px}
+  #mHud .bar{height:6px;margin-top:4px}
+  #stage{padding:2px}
+  #boardWrap{padding:30px 22px}
+  .gbtn{width:34px;height:34px}
+  .gbtn svg{width:19px;height:19px}
+  #gTop,#gBottom{margin-left:-17px}
+  #gLeft,#gRight{margin-top:-17px}
+  #gTop{top:0}#gBottom{bottom:0}#gLeft{left:0}#gRight{right:0}
+  .pbtn{height:52px}
+}
+@media (max-width:480px) and (min-height:760px){ .pbtn{height:62px} #mHud .mini{width:54px;height:54px} #mHud{padding-top:8px} }
+@media (max-height:640px){ .hints{display:none} .dialog{padding:18px} }
+/* phone held sideways: side panels come back, the top HUD goes, controls get compact */
+@media (orientation:landscape) and (max-height:520px){
+  header{height:40px;flex-basis:40px}
+  header .hbtn{height:32px}
+  .brand span,#volWrap{display:none}
+  #mHud{display:none}
+  .panel{display:flex;width:118px;gap:6px}
+  .card{padding:7px 8px;border-radius:10px}
+  .card h3{margin-bottom:4px;font-size:9px}
+  #scoreVal{font-size:20px}
+  .statrow{margin-top:2px;font-size:11px}
+  .panel .mini{width:84%;height:auto}
+  .nextSlot{margin-bottom:4px}
+  #stage{gap:8px;padding:2px 6px}
+  #boardWrap{padding:24px}
+  .gbtn{width:34px;height:34px}
+  #gTop,#gBottom{margin-left:-17px}
+  #gLeft,#gRight{margin-top:-17px}
+  #gTop{top:0}#gBottom{bottom:0}#gLeft{left:0}#gRight{right:0}
+  #pad{padding:2px 8px 6px;gap:6px}
+  .pbtn{height:42px;min-width:48px;border-radius:11px}
+  #dropBtn{min-width:90px}
+  .dialog{padding:14px 18px} .logo{font-size:30px} .tagline{margin:2px 0 8px} .bigbtn{height:48px} .ghostbtn{height:38px;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div id="app">
+  <header>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26"><rect x="1" y="9" width="8" height="8" rx="2" fill="#26e0ff"/><rect x="9" y="9" width="8" height="8" rx="2" fill="#4f7cff"/><rect x="17" y="9" width="8" height="8" rx="2" fill="#ff2ea6"/><rect x="9" y="1" width="8" height="8" rx="2" fill="#ffb020"/></svg>
+      <span>TETRA<b>FLUX</b></span>
+    </div>
+    <div class="sp"></div>
+    <a class="hbtn" id="homeBtn" href="/online/" data-i18n-title="home" title="More games" aria-label="More games">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
+    </a>
+    <button class="hbtn" id="langBtn" title="Language">ქარ</button>
+    <button class="hbtn" id="fsBtn" data-i18n-title="fullscreen" title="Fullscreen">
+      <svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+    </button>
+    <div id="volWrap">
+      <input type="range" id="vol" min="0" max="100" value="70" data-i18n-title="volume" title="Volume">
+    </div>
+    <button class="hbtn" id="muteBtn" data-i18n-title="sound" title="Sound">
+      <svg id="icoSndOn" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+      <svg id="icoSndOff" viewBox="0 0 24 24" style="display:none"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>
+    </button>
+  </header>
+
+  <div id="mHud">
+    <div class="card"><h3 data-i18n="hold">Hold</h3><canvas class="mini" id="mHold" width="52" height="52"></canvas></div>
+    <div class="card" style="flex:1.4">
+      <div id="mScore">0</div>
+      <div class="statrow"><span data-i18n="round">Round</span><b id="mRound">1/10</b></div>
+      <div class="statrow"><span data-i18n="lines">Lines</span><b id="mLines">0</b></div>
+      <div class="bar"><i id="mRoundFill"></i></div>
+    </div>
+    <div class="card"><h3 data-i18n="next">Next</h3><canvas class="mini" id="mNext" width="52" height="52"></canvas></div>
+  </div>
+
+  <div id="stage">
+    <aside class="panel">
+      <div class="card"><h3 data-i18n="hold">Hold</h3><canvas class="mini" id="holdCv" width="104" height="72"></canvas></div>
+      <div class="card">
+        <h3 data-i18n="score">Score</h3>
+        <div id="scoreVal">0</div>
+        <div class="statrow"><span data-i18n="best">Best</span><b id="bestVal">0</b></div>
+        <div class="statrow"><span data-i18n="lines">Lines</span><b id="linesVal">0</b></div>
+      </div>
+      <div class="card" id="roundCard">
+        <h3 data-i18n="round">Round</h3>
+        <div class="rt"><b id="roundVal">1/10</b><span id="roundTag"></span></div>
+        <div class="bar"><i id="roundFill"></i></div>
+      </div>
+    </aside>
+
+    <div id="boardWrap">
+      <button class="gbtn" id="gTop" data-g="2" title="Gravity ↑"><svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg></button>
+      <button class="gbtn" id="gBottom" data-g="0" title="Gravity ↓"><svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg></button>
+      <button class="gbtn" id="gLeft" data-g="1" title="Gravity ←"><svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg></button>
+      <button class="gbtn" id="gRight" data-g="3" title="Gravity →"><svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg></button>
+      <canvas id="board"></canvas>
+    </div>
+
+    <aside class="panel">
+      <div class="card"><h3 data-i18n="next">Next</h3>
+        <div class="nextSlot"><canvas class="mini" id="next0" width="104" height="64"></canvas></div>
+        <div class="nextSlot"><canvas class="mini" id="next1" width="104" height="56"></canvas></div>
+        <div class="nextSlot"><canvas class="mini" id="next2" width="104" height="56"></canvas></div>
+      </div>
+      <div class="card" id="feverCard"><h3 data-i18n="fever">Fever</h3><div class="bar"><i id="feverFill"></i></div></div>
+    </aside>
+  </div>
+
+  <div id="pad">
+    <button class="pbtn" id="holdBtn" data-i18n-title="holdK" title="Hold"><svg viewBox="0 0 24 24"><path d="M7 8h10l-3-3 1.4-1.4L21 9l-5.6 5.4L14 13l3-3H7V8zm10 8H7l3 3-1.4 1.4L3 15l5.6-5.4L10 11l-3 3h10v2z"/></svg></button>
+    <button class="pbtn" id="mvL"><svg id="mvLico" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8V4z"/></svg></button>
+    <button class="pbtn" id="rotBtn"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+    <button class="pbtn" id="mvR"><svg id="mvRico" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8V4z"/></svg></button>
+    <button class="pbtn" id="dropBtn"><svg id="dropIco" viewBox="0 0 24 24"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13V3zM5 19h14v2H5z"/></svg></button>
+    <button class="pbtn" id="pauseBtn"><svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg></button>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="overlay" id="menu">
+  <div class="dialog">
+    <div class="logo">TETRAFLUX</div>
+    <div class="tagline" data-i18n="tagline">Gravity is yours.</div>
+    <div class="diffRow">
+      <button class="chip" data-diff="0" data-i18n="calm">Calm</button>
+      <button class="chip sel" data-diff="1" data-i18n="standard">Standard</button>
+      <button class="chip" data-diff="2" data-i18n="chaos">Chaos</button>
+    </div>
+    <div class="diffNote" id="diffNote"></div>
+    <button class="bigbtn" id="playBtn" data-i18n="play">PLAY</button>
+    <div class="rowbtns">
+      <button class="ghostbtn" id="aboutBtn" data-i18n="about">About</button>
+      <a class="ghostbtn" href="/online/" data-i18n="home">More games</a>
+    </div>
+    <div class="hints">
+      <div class="hint"><div class="ic">Z · X</div><span data-i18n="rotate">Rotate</span></div>
+      <div class="hint"><div class="ic">SPACE</div><span data-i18n="drop">Drop</span></div>
+      <div class="hint"><div class="ic">Q · E</div><span data-i18n="gravity">Gravity</span></div>
+      <div class="hint"><div class="ic">C</div><span data-i18n="holdK">Hold</span></div>
+    </div>
+    <div class="bestLine"><span data-i18n="best">Best</span>: <span id="menuBest">0</span></div>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div class="overlay hidden" id="pause">
+  <div class="dialog">
+    <h2 class="ptitle" data-i18n="pause">PAUSED</h2>
+    <button class="bigbtn" id="resumeBtn" data-i18n="resume">RESUME</button>
+    <div class="pauseVol"><span data-i18n="volume">Volume</span><input type="range" id="vol2" min="0" max="100" value="70"></div>
+    <button class="ghostbtn" id="pRestartBtn" data-i18n="restart">Restart</button>
+    <button class="ghostbtn" id="pMenuBtn" data-i18n="menu">Menu</button>
+  </div>
+</div>
+
+<!-- GAME OVER -->
+<div class="overlay hidden" id="over">
+  <div class="dialog">
+    <div id="overTitle" data-i18n="over">TOPPLED</div>
+    <div id="overScore">0</div>
+    <div id="newBest" data-i18n="newBest">NEW BEST!</div>
+    <div class="overStats">
+      <div class="cell"><span data-i18n="lines">Lines</span><b id="oLines">0</b></div>
+      <div class="cell"><span data-i18n="round">Round</span><b id="oRound">1</b></div>
+      <div class="cell"><span data-i18n="maxChain">Max chain</span><b id="oChain">0</b></div>
+      <div class="cell"><span data-i18n="best">Best</span><b id="oBest">0</b></div>
+    </div>
+    <button class="bigbtn ad" id="contBtn" style="display:none" data-i18n="contAd">WATCH AD: CONTINUE</button>
+    <button class="bigbtn alt" id="againBtn" data-i18n="restart">RESTART</button>
+    <button class="ghostbtn" id="oMenuBtn" data-i18n="menu">Menu</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="overlay hidden" id="about" style="z-index:30">
+  <div class="dialog">
+    <h2 class="ptitle" data-i18n="about">About</h2>
+    <p class="abt" data-i18n-html="aboutP1"></p>
+    <p class="abt" data-i18n-html="aboutP2"></p>
+    <p class="abt" data-i18n-html="aboutP3"></p>
+    <div class="keys">
+      <kbd>← →</kbd><span data-i18n="kMove">Move</span>
+      <kbd>Z · X</kbd><span data-i18n="rotate">Rotate</span>
+      <kbd>Q · E</kbd><span data-i18n="kGrav">Turn gravity left / right</span>
+      <kbd>SPACE</kbd><span data-i18n="drop">Drop</span>
+      <kbd>C</kbd><span data-i18n="holdK">Hold</span>
+      <kbd>P · M</kbd><span data-i18n="kPM">Pause · Mute</span>
+    </div>
+    <div id="aboutBy"></div>
+    <div id="aboutLinks"></div>
+    <button class="ghostbtn" id="aboutBack" data-i18n="back">Back</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/lock.js"></script>
+<script src="fgads.js"></script>
+<script src="js/reward.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
