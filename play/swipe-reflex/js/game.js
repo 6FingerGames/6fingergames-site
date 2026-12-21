@@ -183,7 +183,7 @@ function muffle(on){ if(!AC) return; const t=AC.currentTime;
 // ---------- LAYOUT ----------
 let W=0,H=0,DPR=1, L={};
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);
+  DPR=Math.min(window.devicePixelRatio||1,1.5);
   W=window.innerWidth; H=window.innerHeight;
   cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
   cv.style.width=W+'px'; cv.style.height=H+'px';
