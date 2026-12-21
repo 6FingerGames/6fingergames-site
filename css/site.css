@@ -333,3 +333,6 @@ a.card:hover{background:var(--card-hi);border-color:#3a3a43;transform:translateY
 .doc figure.shot figcaption{color:var(--dim);font-size:14px;margin-top:8px;line-height:1.5}
 /* About: the studio logo above the heading (square, never stretched) */
 .doc .studio-logo{display:block;width:120px;height:120px;object-fit:contain;margin:0 0 18px;border-radius:20px}
+/* Devlog list */
+.doc .devlog-list li{padding:12px 0 12px 26px;line-height:1.5}
+.doc .devlog-list .dl-date{color:var(--dim);font-size:14px}
